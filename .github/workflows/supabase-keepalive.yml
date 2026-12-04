@@ -2,7 +2,7 @@ name: Supabase keepalive
 
 on:
   schedule:
-    - cron: "17 2,10,18 * * *"
+    - cron: "19 2,10,18 * * *"
   workflow_dispatch:
 
 permissions:
