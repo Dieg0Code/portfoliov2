@@ -2,7 +2,10 @@ name: Supabase keepalive
 
 on:
   schedule:
-    - cron: "19 2,10,18 * * *"
+    - cron: "19 2,8,14,20 * * *"
+  push:
+    branches: [main]
+    paths: [".github/workflows/supabase-keepalive.yml"]
   workflow_dispatch:
 
 permissions:
@@ -10,7 +13,7 @@ permissions:
 
 concurrency:
   group: supabase-keepalive
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   ping:
@@ -23,13 +26,24 @@ jobs:
           SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
         run: |
           set -euo pipefail
-          test -n "$SUPABASE_URL"
-          test -n "$SUPABASE_PUBLISHABLE_KEY"
-          curl \
-            --fail \
-            --silent \
-            --show-error \
-            --retry 3 \
-            --max-time 20 \
-            "$SUPABASE_URL/rest/v1/portfolio_keepalive?select=id&limit=1" \
-            --header "apikey: $SUPABASE_PUBLISHABLE_KEY"
+          : "${SUPABASE_URL:?Configure SUPABASE_URL}"
+          : "${SUPABASE_PUBLISHABLE_KEY:?Configure SUPABASE_PUBLISHABLE_KEY}"
+          body="$(mktemp)"
+          trap 'rm -f "$body"' EXIT
+          result=0
+          status=$(curl \
+            --fail --silent --show-error \
+            --retry 3 --retry-connrefused --retry-max-time 75 \
+            --connect-timeout 8 --max-time 15 \
+            --output "$body" --write-out "%{http_code}" \
+            "${SUPABASE_URL%/}/rest/v1/portfolio_keepalive?select=id&limit=1" \
+            --header "apikey: $SUPABASE_PUBLISHABLE_KEY") || result=$?
+          if (( result != 0 )); then
+            echo "::error::Supabase heartbeat failed (HTTP ${status:-000}; curl $result)."
+            exit "$result"
+          fi
+          if ! jq -e 'type == "array" and length == 1 and .[0].id != null' "$body" > /dev/null; then
+            echo "::error::Supabase responded but the heartbeat row is missing or unreadable."
+            exit 1
+          fi
+          echo "Supabase heartbeat row verified (HTTP $status)."
