@@ -1,8 +1,13 @@
 name: Supabase keepalive
 
+# Supabase pauses a free project after a week with too little database activity,
+# and GitHub delays or drops scheduled runs. One read per run held for months at
+# about 20 runs a week; when GitHub fell to 9, the project was paused three times
+# with every run green. So each run now reads several times, and there are more
+# runs than needed.
 on:
   schedule:
-    - cron: "19 2,8,14,20 * * *"
+    - cron: "19 */4 * * *"
   push:
     branches: [main]
     paths: [".github/workflows/supabase-keepalive.yml"]
@@ -18,7 +23,7 @@ concurrency:
 jobs:
   ping:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
       - name: Query the public heartbeat row
         env:
@@ -30,20 +35,24 @@ jobs:
           : "${SUPABASE_PUBLISHABLE_KEY:?Configure SUPABASE_PUBLISHABLE_KEY}"
           body="$(mktemp)"
           trap 'rm -f "$body"' EXIT
-          result=0
-          status=$(curl \
-            --fail --silent --show-error \
-            --retry 3 --retry-connrefused --retry-max-time 75 \
-            --connect-timeout 8 --max-time 15 \
-            --output "$body" --write-out "%{http_code}" \
-            "${SUPABASE_URL%/}/rest/v1/portfolio_keepalive?select=id&limit=1" \
-            --header "apikey: $SUPABASE_PUBLISHABLE_KEY") || result=$?
-          if (( result != 0 )); then
-            echo "::error::Supabase heartbeat failed (HTTP ${status:-000}; curl $result)."
-            exit "$result"
-          fi
-          if ! jq -e 'type == "array" and length == 1 and .[0].id != null' "$body" > /dev/null; then
-            echo "::error::Supabase responded but the heartbeat row is missing or unreadable."
-            exit 1
-          fi
-          echo "Supabase heartbeat row verified (HTTP $status)."
+          reads=8
+          for read in $(seq "$reads"); do
+            result=0
+            status=$(curl \
+              --fail --silent --show-error \
+              --retry 3 --retry-connrefused --retry-max-time 75 \
+              --connect-timeout 8 --max-time 15 \
+              --output "$body" --write-out "%{http_code}" \
+              "${SUPABASE_URL%/}/rest/v1/portfolio_keepalive?select=id&limit=1" \
+              --header "apikey: $SUPABASE_PUBLISHABLE_KEY") || result=$?
+            if (( result != 0 )); then
+              echo "::error::Supabase heartbeat failed (HTTP ${status:-000}; curl $result). If the project is paused, restore it: this job cannot wake it."
+              exit "$result"
+            fi
+            if ! jq -e 'type == "array" and length == 1 and .[0].id != null' "$body" > /dev/null; then
+              echo "::error::Supabase responded but the heartbeat row is missing or unreadable."
+              exit 1
+            fi
+            if (( read < reads )); then sleep "${READ_GAP:-5}"; fi
+          done
+          echo "Supabase heartbeat row verified $reads times."
