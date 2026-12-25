@@ -3573,10 +3573,10 @@ body:has(.drawer-lab) {
 
   .section-selector__carriage::after {
     top: auto;
-    right: 0;
     bottom: 0;
-    left: auto;
-    transform: translate(50%, 3px);
+    /* On the middle of the tab: at its edge, the last one cuts it in half. */
+    left: 50%;
+    transform: translate(-50%, 3px);
   }
 
   .section-selector[data-active="profile"] .section-selector__carriage {

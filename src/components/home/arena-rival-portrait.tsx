@@ -367,6 +367,15 @@ const FIGURES: Record<string, () => Figure> = {
   })
 };
 
+/** The same figure as one still line, small enough to choose from. */
+export const ArenaRivalThumb = memo(function ArenaRivalThumb({ id }: { id: string }) {
+  return (
+    <svg viewBox="-100 -100 200 200" aria-hidden="true">
+      <path d={FIGURES[id]?.().parts.map(({ d }) => d).join("")} />
+    </svg>
+  );
+});
+
 type ArenaRivalPortraitProps = {
   rung: Rung;
   thinking: boolean;
