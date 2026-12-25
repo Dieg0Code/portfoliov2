@@ -1,6 +1,7 @@
 "use client";
 
-import { memo, useRef, useState, type PointerEvent } from "react";
+import { memo, useEffect, useRef, useState, type PointerEvent } from "react";
+import { ArenaRivalThumb } from "@/components/home/arena-rival-portrait";
 import { LADDER, type Rung } from "@/lib/ataxx/ladder";
 
 const WIDTH = 440;
@@ -39,9 +40,10 @@ type ArenaRivalChartProps = {
  * got against the six rules. Beaten rivals take the player's colour, the same
  * thing that happens to a piece on the board.
  *
- * Twenty-two targets do not fit a phone at a comfortable size, so the drawing
- * is scrubbed: press anywhere, slide, and the nearest rival is chosen when you
- * let go. Underneath, it is a plain radio group for keyboards and readers.
+ * It is scrubbed: press anywhere, slide, and the nearest rival is chosen when
+ * you let go. Underneath, it is a plain radio group for keyboards and readers.
+ * Twenty-two points are too small for a thumb, so on a phone that same group
+ * is what shows: a strip of figures to swipe through.
  */
 export const ArenaRivalChart = memo(function ArenaRivalChart({
   selectedId,
@@ -50,6 +52,7 @@ export const ArenaRivalChart = memo(function ArenaRivalChart({
   onSelect
 }: ArenaRivalChartProps) {
   const svgRef = useRef<SVGSVGElement>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
   const [hinted, setHinted] = useState<number | null>(null);
   const beaten = new Set(beatenIds.split(" "));
   const selected = Math.max(
@@ -57,6 +60,19 @@ export const ArenaRivalChart = memo(function ArenaRivalChart({
     NODES.findIndex(({ rung }) => rung.id === selectedId)
   );
   const marked = NODES[hinted ?? selected];
+
+  // Moves the strip only. scrollIntoView would drag the whole panel along.
+  useEffect(() => {
+    const strip = stripRef.current;
+    const chosen = strip?.children[selected];
+    if (!strip || !(chosen instanceof HTMLElement)) return;
+    strip.scrollTo({
+      left: chosen.offsetLeft - (strip.clientWidth - chosen.offsetWidth) / 2,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth"
+    });
+  }, [selected]);
 
   const nearest = (event: PointerEvent) => {
     const box = svgRef.current?.getBoundingClientRect();
@@ -73,16 +89,18 @@ export const ArenaRivalChart = memo(function ArenaRivalChart({
     <fieldset className="arena-chart">
       <legend>{label}</legend>
 
-      <div className="arena-chart__radios">
+      <div className="arena-chart__radios" ref={stripRef}>
         {LADDER.map((rung) => (
-          <input
-            key={rung.id}
-            type="radio"
-            name="arena-rival"
-            aria-label={rung.label}
-            checked={rung.id === selectedId}
-            onChange={() => onSelect(rung)}
-          />
+          <label key={rung.id} data-beaten={beaten.has(rung.id) || undefined}>
+            <input
+              type="radio"
+              name="arena-rival"
+              aria-label={rung.label}
+              checked={rung.id === selectedId}
+              onChange={() => onSelect(rung)}
+            />
+            <ArenaRivalThumb id={rung.id} />
+          </label>
         ))}
       </div>
 

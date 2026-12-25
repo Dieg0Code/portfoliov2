@@ -60,6 +60,9 @@ to play.** Do not reintroduce a gate.
   Styles live in `src/app/arena.css`.
 - The interface explains itself with light and movement, not sentences. Text that
   only a screen reader needs goes in `.arena-spoken`.
+- On a phone the chart gives way to a strip of figures (22 points are too small to
+  tap) and the board takes the height that is left: in-app browsers are short, and
+  the panel must not scroll.
 - Without an account, finished games stay in `localStorage`
   (`src/lib/ataxx/guest-games.ts`) and are handed over if the player signs.
 
