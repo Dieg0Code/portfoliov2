@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { LADDER, unlockedCount } from "@/lib/ataxx/ladder";
+import { rivalsBeaten } from "@/lib/ataxx/ladder";
 import { fetchLadderRows } from "@/lib/supabase/arena";
 
 export const runtime = "nodejs";
@@ -8,9 +8,8 @@ const MAX_ROWS = 40;
 
 export type LadderStanding = {
   displayName: string;
-  /** Index of the highest rung fully beaten, -1 when none. */
-  reached: number;
-  reachedLabel: string;
+  /** Different rivals beaten at least once. */
+  beaten: number;
   wins: number;
   games: number;
 };
@@ -42,22 +41,17 @@ export async function GET() {
       }
     }
 
-    const standings: LadderStanding[] = [...byPlayer.values()].map((player) => {
-      // unlockedCount is 1 + rungs cleared, so the highest cleared rung is one back.
-      const reached = unlockedCount(player.wins) - 2;
-      return {
-        displayName: player.displayName,
-        reached,
-        reachedLabel: reached >= 0 ? LADDER[reached].label : "—",
-        wins: player.total,
-        games: player.games
-      };
-    });
+    const standings: LadderStanding[] = [...byPlayer.values()].map((player) => ({
+      displayName: player.displayName,
+      beaten: rivalsBeaten(player.wins),
+      wins: player.total,
+      games: player.games
+    }));
 
-    // Highest rung beaten first; then most wins; then fewest games to get there.
+    // Most rivals beaten first; then most wins; then fewest games to get there.
     standings.sort(
       (left, right) =>
-        right.reached - left.reached ||
+        right.beaten - left.beaten ||
         right.wins - left.wins ||
         left.games - right.games
     );

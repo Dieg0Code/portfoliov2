@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./mechanical-drawer.css";
+import "./arena.css";
 
 export const metadata: Metadata = {
   title: "Diego Obando | Programación y docencia",

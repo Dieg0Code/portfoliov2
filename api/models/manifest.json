@@ -4,7 +4,7 @@
   "opponents": [
     {
       "id": "golem",
-      "label": "GOLEM",
+      "label": "BOGO",
       "file": "golem.onnx",
       "precision": "int8",
       "simulations": 160,
@@ -14,7 +14,7 @@
     },
     {
       "id": "espectro",
-      "label": "ESPECTRO",
+      "label": "REFLEJO",
       "file": "espectro.onnx",
       "precision": "int8",
       "simulations": 160,
@@ -24,7 +24,7 @@
     },
     {
       "id": "icaro",
-      "label": "ÍCARO",
+      "label": "CHISPAZO",
       "file": "icaro.onnx",
       "precision": "int8",
       "simulations": 160,
@@ -34,7 +34,7 @@
     },
     {
       "id": "augur",
-      "label": "AUGUR",
+      "label": "APRENDIZ",
       "file": "augur.onnx",
       "precision": "int8",
       "simulations": 160,
@@ -44,7 +44,7 @@
     },
     {
       "id": "augur-ocaso",
-      "label": "AUGUR · OCASO",
+      "label": "APRENDIZ TARDÍO",
       "file": "augur-ocaso.onnx",
       "precision": "int8",
       "simulations": 160,
@@ -54,7 +54,7 @@
     },
     {
       "id": "cerbero",
-      "label": "CERBERO",
+      "label": "CENTINELA",
       "file": "cerbero.onnx",
       "precision": "fp32",
       "simulations": 160,
@@ -64,7 +64,7 @@
     },
     {
       "id": "leteo",
-      "label": "LETEO",
+      "label": "AMNESIA",
       "file": "leteo.onnx",
       "precision": "int8",
       "simulations": 160,
@@ -74,7 +74,7 @@
     },
     {
       "id": "legion",
-      "label": "LEGIÓN",
+      "label": "LIGA",
       "file": "legion.onnx",
       "precision": "int8",
       "simulations": 160,
@@ -84,7 +84,7 @@
     },
     {
       "id": "quimera",
-      "label": "QUIMERA",
+      "label": "ESPEJISMO",
       "file": "quimera.onnx",
       "precision": "int8",
       "simulations": 160,
@@ -94,7 +94,7 @@
     },
     {
       "id": "cisma",
-      "label": "CISMA",
+      "label": "PARALELO",
       "file": "cisma.onnx",
       "precision": "int8",
       "simulations": 160,
@@ -104,7 +104,7 @@
     },
     {
       "id": "plomo",
-      "label": "PLOMO",
+      "label": "LASTRE",
       "file": "plomo.onnx",
       "precision": "fp32",
       "simulations": 160,
@@ -114,7 +114,7 @@
     },
     {
       "id": "ariete",
-      "label": "ARIETE",
+      "label": "ASEDIO",
       "file": "ariete.onnx",
       "precision": "int8",
       "simulations": 160,
@@ -124,7 +124,7 @@
     },
     {
       "id": "vispera",
-      "label": "VÍSPERA",
+      "label": "UMBRAL",
       "file": "vispera.onnx",
       "precision": "int8",
       "simulations": 160,
@@ -134,7 +134,7 @@
     },
     {
       "id": "vertice",
-      "label": "VÉRTICE",
+      "label": "FULCRO",
       "file": "vertice.onnx",
       "precision": "int8",
       "simulations": 160,
