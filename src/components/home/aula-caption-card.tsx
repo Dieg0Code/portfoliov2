@@ -32,9 +32,9 @@ const COPY = {
     live: "CELULAR CONECTADO",
     failed: "SIN CONEXIÓN",
     retry: "REINTENTAR",
-    qr: "Código QR para usar tu celular como micrófono",
-    phone: "Abre esta página en un computador y usa este teléfono como micrófono.",
-    idle: "Inicia la captura en tu celular y habla.",
+    qr: "Código QR para usar un celular como micrófono",
+    scanTouch: "ESCANEA CON OTRO CELULAR",
+    idle: "Inicia la captura en el celular y habla.",
     stop: "Terminar subtítulos"
   },
   en: {
@@ -47,9 +47,9 @@ const COPY = {
     live: "PHONE CONNECTED",
     failed: "NO CONNECTION",
     retry: "TRY AGAIN",
-    qr: "QR code to use your phone as the microphone",
-    phone: "Open this page on a computer and use this phone as the microphone.",
-    idle: "Start the capture on your phone and speak (Spanish).",
+    qr: "QR code to use a phone as the microphone",
+    scanTouch: "SCAN WITH ANOTHER PHONE",
+    idle: "Start the capture on the phone and speak (Spanish).",
     stop: "Stop captions"
   }
 } as const;
@@ -163,7 +163,7 @@ export function AulaCaptionCard({ locale, ...card }: Props) {
 
   /* No socket until someone turns the card. Once a phone is paired, turning
      it back keeps the captions running over the rest of the site. */
-  const active = !isTouch && !failed && (flipped || phoneConnected);
+  const active = !failed && (flipped || phoneConnected);
 
   useEffect(() => {
     if (!active) return;
@@ -220,6 +220,33 @@ export function AulaCaptionCard({ locale, ...card }: Props) {
     };
   }, [active]);
 
+  /* On a phone the screen would go dark halfway through the scan or the talk.
+     The lock is dropped by the browser whenever the page is hidden. */
+  useEffect(() => {
+    if (!active || !isTouch || !("wakeLock" in navigator)) return;
+    let disposed = false;
+    let lock: WakeLockSentinel | null = null;
+
+    const hold = async () => {
+      if (document.visibilityState !== "visible") return;
+      try {
+        const held = await navigator.wakeLock.request("screen");
+        if (disposed) void held.release();
+        else lock = held;
+      } catch {
+        /* Low battery or an in-app browser: it just dims as usual. */
+      }
+    };
+
+    void hold();
+    document.addEventListener("visibilitychange", hold);
+    return () => {
+      disposed = true;
+      document.removeEventListener("visibilitychange", hold);
+      void lock?.release();
+    };
+  }, [active, isTouch]);
+
   const stop = () => {
     setPhoneConnected(false);
     onFlippedChange(false);
@@ -230,7 +257,9 @@ export function AulaCaptionCard({ locale, ...card }: Props) {
     : phoneConnected
       ? t.live
       : sessionId
-        ? t.scan
+        ? isTouch
+          ? t.scanTouch
+          : t.scan
         : t.connecting;
 
   return (
@@ -259,9 +288,7 @@ export function AulaCaptionCard({ locale, ...card }: Props) {
         }
       >
         <div className="aula-pairing" data-live={phoneConnected}>
-          {isTouch ? (
-            <p>{t.phone}</p>
-          ) : failed ? (
+          {failed ? (
             <button type="button" onClick={() => setFailed(false)}>
               {t.retry}
             </button>
@@ -269,7 +296,7 @@ export function AulaCaptionCard({ locale, ...card }: Props) {
             <QrCode value={`https://${RELAY}/m?s=${sessionId}`} label={t.qr} />
           ) : null}
         </div>
-        {isTouch ? null : <output aria-live="polite">{label}</output>}
+        <output aria-live="polite">{label}</output>
       </ProjectFlipCard>
 
       {phoneConnected

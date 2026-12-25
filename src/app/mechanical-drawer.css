@@ -6584,12 +6584,6 @@ body:has(.drawer-lab) {
   place-items: center;
 }
 
-.aula-pairing p {
-  max-width: 24ch;
-  font-size: 0.75rem;
-  line-height: 1.5;
-}
-
 .aula-pairing > button {
   padding: 9px 11px;
   background: var(--plate-ink);
