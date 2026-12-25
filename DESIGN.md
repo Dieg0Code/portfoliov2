@@ -125,6 +125,13 @@ cannot read those. Test by decoding a screenshot, not by eye.
 Real ones, cropped to the subject. Keep the audience and students out of frame
 unless they agreed to appear.
 
+### The arena
+
+Bare paper, no boxes. The board is the project card's, larger. Oxide is the player,
+violet the machine. The turn is one signal: a piece and a word beside whoever has it.
+Each rival has its own figure, drawn from its story: squares for the hand-written
+rules, curves for what was learned. It moves in its own way while it thinks. If something needs a sentence, draw it instead.
+
 ## 6. Motion
 
 Motion explains a change: a drawer opens, a card turns, a voice arrives. Loops

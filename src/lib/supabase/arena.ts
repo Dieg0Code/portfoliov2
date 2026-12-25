@@ -157,7 +157,7 @@ export async function recordArenaMatch(input: ArenaMatchInput): Promise<void> {
   if (!response.ok) throw await parseSupabaseError(response);
 }
 
-/** Wins per opponent for one player, which is what drives the unlock logic. */
+/** Wins per opponent for one player, which is what marks a rival as beaten. */
 export async function fetchPlayerWins(
   playerId: string
 ): Promise<Record<string, number>> {

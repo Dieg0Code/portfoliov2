@@ -34,7 +34,7 @@ const AtaxxArena = dynamic(
     /* Landing straight on /#arena mounts this before the chunk has arrived.
        Same surface the arena's own loading state uses, so the panel is never
        an empty hole. */
-    loading: () => <div className="arena arena--loading" aria-busy="true" />
+    loading: () => <div className="arena" aria-busy="true" />
   }
 );
 

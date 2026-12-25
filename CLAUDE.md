@@ -49,9 +49,19 @@ Agent workflow: `report` → `claim` → implement component → `mark` done.
 
 ### Ataxx arena (section 03 of the index)
 
-The third tab of the index (`#arena`) is a playable ladder of every opponent the
-Ataxx Zero project ever had, in chronological order: six hand-written heuristics
-followed by fifteen trained generations.
+The third tab of the index (`#arena`) lets anyone play every opponent the Ataxx
+Zero project ever had, in chronological order: six hand-written heuristics
+followed by sixteen trained checkpoints. **Nothing is locked and nobody signs in
+to play.** Do not reintroduce a gate.
+
+- `src/components/home/ataxx-arena.tsx` is the game, `arena-rival-portrait.tsx`
+  has one figure per rival (squares for rules, curves for networks), `arena-rival-chart.tsx` is the SVG
+  that picks one, `arena-standings.tsx` the table and its optional sign-up.
+  Styles live in `src/app/arena.css`.
+- The interface explains itself with light and movement, not sentences. Text that
+  only a screen reader needs goes in `.arena-spoken`.
+- Without an account, finished games stay in `localStorage`
+  (`src/lib/ataxx/guest-games.ts`) and are handed over if the player signs.
 
 - `src/lib/ataxx/board.ts` is a faithful TS mirror of `nemesis_runtime/board.py`
   (itself a mirror of the training env). It must stay byte-identical in behaviour:
@@ -60,7 +70,10 @@ followed by fifteen trained generations.
 - `src/lib/ataxx/heuristics.ts` ports `src/agents/heuristic.py` from ataxx-zero-ai.
   Verified move-for-move against the Python original — regenerate fixtures with
   `scripts/dump-heuristic-fixtures.py` and diff with `scripts/verify-heuristics-port.ts`.
-- `src/lib/ataxx/ladder.ts` is the ladder itself: order, unlock thresholds, lore.
+- `src/lib/ataxx/ladder.ts` is the list itself: order, scores, one line each.
+  Labels are the nicknames from the ataxx-zero-ai README (BOGO, CENTINELA, LIGA…);
+  ids are older internal codenames (`golem`, `cerbero`, `legion`…) kept only
+  because the served models and the stored matches use them. Never show an id.
   Rung ids must match `api/models/manifest.json` (a test enforces this).
 - `api/engine.py` is a Python serverless function at `/api/engine` that serves the
   models over ONNX. It is deliberately **not** under `/api/arena`, because the

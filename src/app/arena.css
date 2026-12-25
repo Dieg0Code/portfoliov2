@@ -1,0 +1,780 @@
+/* ==========================================================================
+   ARENA — section 03
+
+   Paper, two colours and almost no words. Oxide is you, violet is the machine,
+   and what you beat takes your colour.
+
+   Motion notes, learned on Android: no `isolation` on the board and no
+   forwards-filled animation on anything that stays, because both keep a
+   compositor layer alive for as long as you play.
+   ========================================================================== */
+
+.arena {
+  --arena-ease: cubic-bezier(0.2, 0.78, 0.16, 1);
+  --arena-ground: var(--plate-paper);
+  --arena-mark: var(--plate-ink);
+  --arena-dim: var(--plate-grey-text);
+  --arena-line: rgba(15, 15, 16, 0.16);
+  --arena-you: var(--plate-oxide);
+  --arena-rival: var(--plate-machine);
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 34%);
+  background: var(--arena-ground);
+  color: var(--arena-mark);
+  font-family: var(--plate-sans);
+}
+
+.arena :where(p, h2, fieldset) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(.arena) button {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.arena button:not(:disabled) {
+  cursor: pointer;
+}
+
+.arena :is(button, a, input):focus-visible {
+  outline: 2px solid var(--arena-mark);
+  outline-offset: 2px;
+}
+
+.arena-spoken,
+.arena-chart legend,
+.arena-chart__radios {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The sheet's corner marks land on the controls here. */
+.drawer-board:has(> * .drawer-board__content[data-section="arena"])
+  > .registration-mark {
+  display: none;
+}
+
+.arena-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+}
+
+.arena .arena-icon {
+  color: var(--arena-you);
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.arena .arena-icon:disabled {
+  color: var(--arena-line);
+}
+
+.arena .arena-icon[data-primary] {
+  background: var(--arena-you);
+  color: var(--arena-ground);
+}
+
+.arena-icon svg,
+.arena-name svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+@media (hover: hover) {
+  .arena .arena-icon:not(:disabled):hover {
+    background: var(--arena-you);
+    color: var(--arena-ground);
+  }
+}
+
+/* --- table: score, board, rules ------------------------------------------- */
+
+/* Score, board and foot share one width: the largest square the panel can
+   hold once the other two rows have taken their height. */
+.arena-table {
+  --arena-side: min(100cqw, 100cqh - 120px, 660px);
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  align-content: center;
+  container-type: size;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 12px;
+  padding: 14px 32px 8px;
+}
+
+.arena-duel,
+.arena-table__foot {
+  width: var(--arena-side);
+}
+
+.arena-duel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(2ch, auto) 1fr minmax(2ch, auto);
+  align-items: end;
+  gap: 8px 14px;
+}
+
+.arena-duel > b {
+  color: var(--arena-you);
+  font-size: 2.1rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.arena-duel > b:last-of-type {
+  color: var(--arena-rival);
+  grid-column: 3;
+  text-align: right;
+}
+
+.arena-duel > strong {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: 8px;
+  font: 700 0.78rem var(--plate-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.arena-duel > strong::before {
+  width: 10px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+/* The word sits beside whoever has the turn, and crosses when it changes. */
+.arena-duel[data-turn="you"] > strong {
+  --arena-cross: 40px;
+  color: var(--arena-you);
+  justify-self: start;
+}
+
+.arena-duel[data-turn="rival"] > strong {
+  --arena-cross: -40px;
+  flex-direction: row-reverse;
+  color: var(--arena-rival);
+  justify-self: end;
+}
+
+.arena-duel:is([data-turn="you"], [data-turn="rival"]) > strong {
+  animation: arena-turn 260ms var(--arena-ease);
+}
+
+.arena-duel[data-turn="rival"] > strong::before {
+  animation: arena-think 900ms ease-in-out infinite alternate;
+}
+
+.arena-duel > strong:empty {
+  display: none;
+}
+
+@keyframes arena-turn {
+  from {
+    opacity: 0;
+    transform: translateX(var(--arena-cross));
+  }
+}
+
+@keyframes arena-think {
+  to {
+    transform: scale(0.4);
+  }
+}
+
+.arena-duel__ground {
+  position: relative;
+  height: 8px;
+  grid-column: 1 / -1;
+}
+
+.arena-duel__ground,
+.arena-duel__ground i {
+  /* Forty-nine ticks. */
+  background: repeating-linear-gradient(
+    90deg,
+    var(--arena-tick, var(--arena-line)) 0 calc(100% / 49 - 3px),
+    transparent calc(100% / 49 - 3px) calc(100% / 49)
+  );
+}
+
+.arena-duel__ground i {
+  --arena-tick: var(--arena-you);
+  position: absolute;
+  inset: 0;
+  transition: clip-path 420ms var(--arena-ease);
+}
+
+.arena-duel__ground i:last-child {
+  --arena-tick: var(--arena-rival);
+}
+
+/* The board itself is .ataxx-mini-game__board, shared with the project card.
+   Here it only gets its size, and animations that let go when they end. */
+.arena-table .arena-board {
+  width: var(--arena-side);
+  max-width: none;
+  grid-area: auto;
+}
+
+.arena-board > button[class*="is-"] .ataxx-piece,
+.arena-board > button.is-converted[class]::before {
+  animation-fill-mode: backwards;
+}
+
+/* Exactly the middle row, clipped by the board. */
+.arena-result {
+  position: absolute;
+  z-index: 5;
+  top: calc(300% / 7);
+  right: 0;
+  left: 0;
+  height: calc(100% / 7);
+  background: var(--arena-mark);
+  /* After the last piece has landed. */
+  animation: arena-result-in 560ms 420ms var(--arena-ease) backwards;
+}
+
+.arena-result[data-outcome="win"] {
+  background: var(--arena-you);
+}
+
+.arena-result[data-outcome="loss"] {
+  background: var(--arena-rival);
+}
+
+.arena-result[data-leaving] {
+  visibility: hidden;
+  animation: arena-result-out 420ms cubic-bezier(0.74, 0.08, 0.82, 0.24);
+}
+
+.arena .arena-result button {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  color: var(--arena-ground);
+  font: 900 clamp(1.4rem, 3vw, 2.1rem) var(--plate-condensed);
+  letter-spacing: -0.03em;
+  animation: arena-result-word 460ms 700ms var(--arena-ease) backwards;
+}
+
+.arena .arena-result button:focus-visible {
+  outline-color: var(--arena-ground);
+  outline-offset: -5px;
+}
+
+@keyframes arena-result-in {
+  from {
+    transform: translateX(-101%);
+  }
+}
+
+@keyframes arena-result-word {
+  from {
+    opacity: 0;
+    letter-spacing: 0.3em;
+  }
+}
+
+@keyframes arena-result-out {
+  from {
+    visibility: visible;
+  }
+
+  to {
+    visibility: visible;
+    transform: translateX(101%);
+  }
+}
+
+.arena-table__foot {
+  display: flex;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Ink, not oxide: these are signs, and must not pass for pieces in play. */
+.arena-rules {
+  display: flex;
+  gap: 32px;
+  color: var(--arena-dim);
+  font: 400 0.68rem var(--plate-mono);
+}
+
+.arena-rules span {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+}
+
+.arena-rules svg {
+  width: 50px;
+  overflow: visible;
+  fill: currentColor;
+}
+
+.arena-rules :is(.is-line, .is-gone) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+.arena-rules .is-gone {
+  stroke-dasharray: 2 2;
+}
+
+/* --- rival ---------------------------------------------------------------- */
+
+.arena-rival {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  align-content: space-between;
+  gap: 12px;
+  padding: 14px 36px 28px 12px;
+}
+
+.arena-tools {
+  display: flex;
+}
+
+.arena .arena-tools__standings {
+  display: flex;
+  width: auto;
+  align-items: center;
+  margin-left: auto;
+  gap: 8px;
+  padding: 0 12px;
+  font: 700 0.76rem var(--plate-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.arena-portrait {
+  display: block;
+  width: min(100%, 36vh, 340px);
+  aspect-ratio: 1;
+  fill: none;
+  stroke: var(--arena-rival);
+  stroke-linejoin: round;
+  stroke-width: 0.8;
+  transition: stroke 600ms ease;
+}
+
+.arena-portrait[data-beaten] {
+  stroke: var(--arena-you);
+}
+
+/* Every line draws itself when a rival sits down. How each one moves while it
+   thinks lives with its figure, in arena-rival-portrait.tsx. */
+.arena-portrait path {
+  animation: arena-engrave 900ms ease-in-out;
+}
+
+@keyframes arena-engrave {
+  from {
+    stroke-dasharray: 0 1;
+  }
+
+  to {
+    stroke-dasharray: 1 0;
+  }
+}
+
+.arena-name {
+  animation: arena-name-in 320ms var(--arena-ease);
+}
+
+@keyframes arena-name-in {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+}
+
+.arena-name h2 {
+  font-size: clamp(1.8rem, 2.9vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.arena-name p {
+  display: flex;
+  min-height: 28px;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--arena-dim);
+  font-size: 0.9rem;
+}
+
+.arena-name [role="status"] {
+  color: var(--arena-you);
+}
+
+.arena-name a {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  color: var(--arena-you);
+}
+
+.arena-chart {
+  position: relative;
+  min-width: 0;
+  border: 0;
+}
+
+.arena-chart > svg {
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.arena-chart:has(:focus-visible) > svg {
+  outline: 2px solid var(--arena-mark);
+  outline-offset: 4px;
+}
+
+.arena-chart__floor {
+  stroke: var(--arena-line);
+}
+
+.arena-chart__curve {
+  fill: none;
+  stroke: var(--arena-rival);
+  stroke-dasharray: 1;
+  stroke-opacity: 0.5;
+  stroke-width: 1.2;
+  animation: arena-draw 1.1s ease-out;
+}
+
+@keyframes arena-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.arena-chart__cursor {
+  stroke: var(--arena-mark);
+  stroke-opacity: 0.4;
+  transition: transform 220ms var(--arena-ease);
+}
+
+.arena-chart__node {
+  fill: var(--arena-ground);
+  stroke: var(--arena-rival);
+  stroke-width: 1.6;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition:
+    fill 260ms ease,
+    stroke 260ms ease,
+    transform 200ms var(--arena-ease);
+}
+
+.arena-chart__node.is-beaten {
+  fill: var(--arena-you);
+  stroke: var(--arena-you);
+}
+
+.arena-chart__node.is-hinted {
+  transform: scale(1.35);
+}
+
+.arena-chart__node.is-selected {
+  stroke: var(--arena-mark);
+  stroke-width: 2;
+  transform: scale(1.6);
+}
+
+.arena-chart text {
+  fill: var(--arena-mark);
+  font: 600 13px var(--plate-sans);
+}
+
+/* --- standings ------------------------------------------------------------ */
+
+.arena[data-standings] .arena-rival {
+  align-content: start;
+}
+
+.arena[data-standings] .arena-tools__step {
+  display: none;
+}
+
+.arena-standings,
+.arena-sign {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px 4px 8px 12px;
+  font-size: 0.92rem;
+  scrollbar-width: thin;
+  animation: arena-name-in 320ms var(--arena-ease);
+}
+
+.arena[data-standings] .arena-rival {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.arena-standings table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.arena-standings th {
+  padding: 0 0 8px;
+  color: var(--arena-dim);
+  font: 400 0.68rem var(--plate-mono);
+  text-align: left;
+}
+
+.arena-standings td {
+  border-top: 1px solid var(--arena-line);
+  padding: 9px 0;
+  overflow-wrap: anywhere;
+}
+
+.arena-standings tr:first-child td {
+  color: var(--arena-you);
+}
+
+.arena-standings :is(th, td):not(:first-child) {
+  width: 84px;
+  text-align: right;
+}
+
+/* One column down the middle: the table, or a word, and what to press. */
+.arena-standings {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 20px;
+}
+
+.arena-standings:has(table) {
+  align-content: start;
+}
+
+.arena .arena-button {
+  min-height: 44px;
+  padding: 0 20px;
+  background: var(--arena-you);
+  color: var(--arena-ground);
+  font: 700 0.76rem var(--plate-mono);
+  letter-spacing: 0.08em;
+  transition: background-color 160ms ease;
+}
+
+.arena .arena-button:disabled {
+  opacity: 0.6;
+}
+
+@media (hover: hover) {
+  .arena .arena-button:not(:disabled):hover {
+    background: var(--arena-mark);
+  }
+}
+
+.arena .arena-link {
+  min-height: 44px;
+  padding: 0 8px;
+  color: var(--arena-you);
+  font-size: 0.86rem;
+}
+
+.arena-sign {
+  display: grid;
+  width: 100%;
+  max-width: 340px;
+  align-content: center;
+  gap: 16px;
+  margin-inline: auto;
+}
+
+.arena-sign label:not(.arena-sign__consent) {
+  display: grid;
+}
+
+.arena-sign label:not(.arena-sign__consent) > span {
+  color: var(--arena-dim);
+  font: 400 0.68rem var(--plate-mono);
+}
+
+.arena-sign input:is([type="text"], [type="email"]) {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-bottom: 1px solid var(--arena-dim);
+  border-radius: 0;
+  padding: 4px 0;
+  background: transparent;
+  color: var(--arena-mark);
+  /* 16px stops iOS Safari zooming in on focus. */
+  font-size: 16px;
+}
+
+.arena-sign__consent {
+  display: grid;
+  cursor: pointer;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  line-height: 1.4;
+}
+
+.arena-sign__consent input {
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: var(--arena-you);
+}
+
+.arena-sign .arena-sign__honeypot {
+  display: none;
+}
+
+.arena-sign > [role="alert"] {
+  color: var(--arena-you);
+}
+
+/* --- phone: who, which, board ---------------------------------------------- */
+
+@media (max-width: 900px) {
+  .arena {
+    align-content: start;
+    grid-template-areas:
+      "portrait name tools"
+      "chart chart chart"
+      "table table table";
+    /* Rows keep their own height and the panel scrolls. Left to `auto` they
+       shrink to fit it, and the board spills over what comes next. */
+    grid-auto-rows: max-content;
+    grid-template-columns: 76px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px 14px;
+    overflow-y: auto;
+    padding: 12px max(16px, (100% - 560px) / 2) 12px;
+  }
+
+  .arena-rival {
+    display: contents;
+  }
+
+  .arena-tools {
+    grid-area: tools;
+  }
+
+  /* The chart is under the thumb already. */
+  .arena-tools__step {
+    display: none;
+  }
+
+  .arena-portrait {
+    width: 100%;
+    stroke-width: 1.1;
+    grid-area: portrait;
+  }
+
+  .arena-name {
+    grid-area: name;
+  }
+
+  .arena-name h2 {
+    font-size: 1.35rem;
+  }
+
+  .arena-name p {
+    min-height: 2.4em;
+    margin-top: 2px;
+    font-size: 0.8rem;
+    line-height: 1.2;
+  }
+
+  .arena-name a {
+    flex: none;
+  }
+
+  .arena-chart {
+    grid-area: chart;
+  }
+
+  .arena-table {
+    --arena-side: 100%;
+    container-type: normal;
+    grid-area: table;
+    gap: 10px;
+    padding: 0;
+  }
+
+  .arena[data-standings] {
+    grid-template-areas: "tools" "sheet";
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .arena[data-standings] .arena-table {
+    display: none;
+  }
+
+  .arena-standings,
+  .arena-sign {
+    min-height: 50vh;
+    grid-area: sheet;
+    overflow: visible;
+    padding-inline: 0;
+  }
+}
+
+/* The shortest phones: the whole board on screen without scrolling. */
+@media (max-width: 520px) and (max-height: 700px) {
+  .arena {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    padding-top: 4px;
+    row-gap: 0;
+  }
+
+  /* The drawing has air above and below its curve that can overlap. */
+  .arena-chart > svg {
+    margin-block: -8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arena *,
+  .arena *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
