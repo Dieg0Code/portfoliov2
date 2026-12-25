@@ -353,76 +353,6 @@ body:has(.drawer-lab) {
   transform: none;
 }
 
-.prototype-masthead {
-  display: grid;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-  grid-template-columns: minmax(0, 1fr) minmax(250px, 0.3fr);
-  border-bottom: 1px solid var(--plate-ink);
-}
-
-.prototype-masthead > div:first-child {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  justify-content: center;
-  padding: clamp(20px, 3vw, 44px);
-}
-
-.prototype-kicker,
-.prototype-role {
-  color: var(--plate-oxide-text);
-  font-family: var(--plate-mono);
-  font-size: clamp(0.7rem, 0.75vw, 0.72rem);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-
-.prototype-masthead h1 {
-  margin: 8px 0 10px;
-  font-family: var(--plate-condensed);
-  font-size: clamp(2rem, 3.2vw, 3.5rem);
-  font-stretch: condensed;
-  font-weight: 900;
-  letter-spacing: -0.065em;
-  line-height: 0.86;
-  white-space: nowrap;
-}
-
-.prototype-role {
-  color: var(--plate-ink);
-}
-
-.prototype-issue {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  container-type: inline-size;
-  border-left: 1px solid var(--plate-ink);
-  padding: clamp(18px, 2.2vw, 34px);
-  font-family: var(--plate-condensed);
-}
-
-.prototype-issue span,
-.prototype-issue small {
-  font-family: var(--plate-mono);
-  font-size: 0.709rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-
-.prototype-issue strong {
-  margin: 4px 0 12px;
-  color: var(--plate-oxide-text);
-  font-family: var(--plate-condensed);
-  font-size: clamp(2.4rem, 3.35vw, 4.6rem);
-  font-size: clamp(2.4rem, 19cqi, 4.6rem);
-  letter-spacing: -0.075em;
-  line-height: 0.9;
-  white-space: nowrap;
-}
-
 .mechanism {
   display: grid;
   min-height: 0;
@@ -3685,26 +3615,9 @@ body:has(.drawer-lab) {
     display: none;
   }
 
-  .prototype-masthead {
-    grid-template-columns: 1fr;
-  }
-
-  .prototype-issue {
-    display: none;
-  }
-
   .drawer-board__content {
     height: 100%;
     grid-template-rows: clamp(170px, 28svh, 230px) minmax(0, 1fr) 36px;
-  }
-
-  .prototype-masthead > div:first-child {
-    padding: 28px 20px;
-  }
-
-  .prototype-masthead h1 {
-    font-size: clamp(2rem, 8.5vw, 3rem);
-    white-space: normal;
   }
 
   .mechanism {
@@ -3893,18 +3806,6 @@ body:has(.drawer-lab) {
     grid-template-rows: clamp(132px, 27vh, 175px) minmax(0, 1fr) 32px;
   }
 
-  .prototype-masthead > div:first-child {
-    padding: 16px 34px;
-  }
-
-  .prototype-masthead h1 {
-    font-size: clamp(2.2rem, 3.6vw, 3.5rem);
-  }
-
-  .prototype-issue {
-    padding: 16px 26px;
-  }
-
   .mechanism {
     padding: 10px 34px;
   }
@@ -3965,29 +3866,6 @@ body:has(.drawer-lab) {
 
   .section-selector > p {
     display: none;
-  }
-
-  .prototype-masthead > div:first-child {
-    padding: 8px 24px;
-  }
-
-  .prototype-kicker,
-  .prototype-role {
-    font-size: 0.52rem;
-  }
-
-  .prototype-masthead h1 {
-    margin-block: 4px;
-    font-size: clamp(2rem, 3vw, 3rem);
-  }
-
-  .prototype-issue {
-    padding: 8px 20px;
-  }
-
-  .prototype-issue strong {
-    margin-block: 2px 6px;
-    font-size: clamp(2rem, 3.4vw, 3.2rem);
   }
 
   .mechanism {
@@ -4142,20 +4020,6 @@ body:has(.drawer-lab) {
     padding: 5px 10px;
   }
 
-  .prototype-masthead > div:first-child {
-    padding: 10px 16px;
-  }
-
-  .prototype-kicker,
-  .prototype-role {
-    font-size: 0.657rem;
-  }
-
-  .prototype-masthead h1 {
-    margin-block: 5px;
-    font-size: clamp(2rem, 5vw, 3rem);
-  }
-
   .mechanism {
     grid-template-rows: auto auto minmax(0, 1fr) auto;
     padding: 7px 10px;
@@ -4205,22 +4069,8 @@ body:has(.drawer-lab) {
 }
 
 @media (max-width: 900px) and (max-height: 520px) {
-  .prototype-role {
-    display: none;
-  }
-
   .drawer-board__content {
     grid-template-rows: 82px minmax(0, 1fr) 24px;
-  }
-
-  .prototype-masthead > div:first-child {
-    padding-block: 7px;
-  }
-
-  .prototype-masthead h1 {
-    margin-block: 3px;
-    font-size: clamp(1.45rem, 4vw, 2.2rem);
-    white-space: nowrap;
   }
 
   .mechanism__heading {
@@ -4311,22 +4161,12 @@ body:has(.drawer-lab) {
   .ataxx-result-strip strong {
     font-size: 0.72rem;
   }
-
 }
 
 @media (max-width: 900px) and (max-height: 650px) and (orientation: landscape) {
-  .prototype-masthead h1 {
-    font-size: clamp(1.8rem, 4vw, 2.6rem);
-    white-space: nowrap;
-  }
 }
 
 @media (max-width: 360px) {
-  .prototype-masthead h1 {
-    font-size: 1.15rem;
-    letter-spacing: -0.055em;
-  }
-
   .project-register button {
     padding-inline: 5px;
   }
@@ -8129,7 +7969,6 @@ body:has(.drawer-lab) {
   font-size: 0.62rem;
 }
 
-
 /*
   In the arena the masthead steps aside and the whole panel goes to the game.
   Nobody came here to read whose portfolio it is, and the name is already in the
@@ -8140,7 +7979,7 @@ body:has(.drawer-lab) {
   grid-template-rows: 0 minmax(0, 1fr) 38px;
 }
 
-.drawer-board__content[data-section="arena"] .prototype-masthead {
+.drawer-board__content[data-section="arena"] .salto {
   /* Collapsed in place rather than taken out of flow: absolute positioning
      drops it out of the grid and every row below shifts up one. */
   min-height: 0;
@@ -8897,7 +8736,6 @@ body:has(.drawer-lab) {
 }
 
 /* Display sizes already pass at 3:1, so they keep the original oxide. */
-.prototype-issue strong,
 .personal-archive__note-mark {
   color: var(--plate-oxide);
 }
@@ -9651,5 +9489,238 @@ body:has(.drawer-lab) {
 @media (max-width: 900px) {
   .cv-access-panel__form input:not([type="checkbox"]) {
     font-size: 16px;
+  }
+}
+
+/* --- Salto de Riñinahue, the header ----------------------------------------------- */
+
+.salto {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--plate-ink);
+  background: var(--plate-paper);
+  color: var(--plate-ink);
+  container-type: size;
+}
+
+.salto__plate {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1200 / 170;
+}
+
+/* The plate appears from left to right: a sheet of paper slides off it. */
+.salto__plate::after {
+  position: absolute;
+  inset: -1px;
+  background: var(--plate-paper);
+  content: "";
+  transform: translateX(101%);
+  animation: salto-cut 1700ms cubic-bezier(0.45, 0.05, 0.2, 1) backwards;
+  will-change: transform;
+}
+
+.salto__plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.salto__plate svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--plate-ink);
+  stroke-linecap: round;
+}
+
+.salto__plate:has(.salto__still[data-ready]) .salto__engraving {
+  visibility: hidden;
+}
+
+.salto__still,
+.salto__water {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.salto__home text {
+  fill: var(--plate-ink);
+  font: 700 10px var(--plate-mono);
+  letter-spacing: 0.08em;
+  paint-order: stroke;
+  stroke: var(--plate-paper);
+  stroke-linejoin: round;
+  stroke-width: 9px;
+}
+
+/* The name stands in the open sky, downstream of the gorge. */
+.salto__title {
+  position: absolute;
+  right: 0;
+  bottom: calc(100cqw * 58 / 1200);
+  left: 71.5%;
+  display: flex;
+  height: min(calc(100cqh - 100cqw * 58 / 1200), 15cqw);
+  flex-direction: column;
+  justify-content: center;
+}
+
+.salto__title h1 {
+  margin: 0;
+  font-family: var(--plate-sans);
+  font-size: 3.55cqw;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.salto__title p {
+  margin: 7px 0 0;
+  font-size: clamp(0.82rem, 1.15cqw, 1.2rem);
+  line-height: 1.3;
+}
+
+.salto__title small {
+  margin-top: 5px;
+  font: 700 clamp(0.63rem, 0.82cqw, 0.8rem) var(--plate-mono);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.salto__title small span {
+  margin-left: 0.7em;
+  color: var(--plate-oxide-text);
+}
+
+@keyframes salto-cut {
+  from {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 1180px) {
+  .salto__home text {
+    font-size: 13px;
+  }
+}
+
+/* Upright pages: the name on top, the falls below, closer on a phone. */
+@media (max-width: 900px) {
+  .salto__title {
+    top: 14px;
+    right: auto;
+    bottom: auto;
+    left: 20px;
+    height: auto;
+  }
+
+  .salto__title h1 {
+    font-size: clamp(1.7rem, 10cqw, 3.4rem);
+  }
+
+  .salto__title p {
+    margin-top: 5px;
+    font-size: 0.9rem;
+  }
+
+  .salto__home text {
+    font-size: 16px;
+  }
+
+  .salto__home tspan {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .salto__plate {
+    width: min(225cqw, calc((100cqh - 106px) * 1200 / 170));
+    transform: translateX(-7.5%);
+  }
+
+  .registration-mark--nw,
+  .registration-mark--ne {
+    display: none;
+  }
+
+  .salto__home text {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 520px) and (max-height: 700px) {
+  .salto__plate {
+    width: min(225cqw, calc((100cqh - 56px) * 1200 / 170));
+  }
+
+  .salto__title {
+    top: 9px;
+    left: 16px;
+  }
+
+  .salto__title h1 {
+    font-size: 1.7rem;
+  }
+
+  .salto__title p {
+    margin-top: 2px;
+    font-size: 0.8rem;
+  }
+
+  .salto__title small {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .salto__plate::after,
+  .salto,
+  .salto * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Very short windows: the water sinks below the edge, the name keeps the sky. */
+@media (max-height: 560px) and (min-width: 521px) {
+  .salto__plate {
+    bottom: calc(100cqw * -28 / 1200);
+  }
+
+  .salto__home,
+  .salto__title small {
+    display: none;
+  }
+
+  .salto__title {
+    top: 8px;
+    bottom: auto;
+    left: 72%;
+    height: auto;
+  }
+
+  .salto__title h1 {
+    font-size: 3.2cqw;
+  }
+
+  .salto__title p {
+    margin-top: 2px;
+    font-size: 0.75rem;
+  }
+
+  .registration-mark--nw,
+  .registration-mark--ne {
+    display: none;
   }
 }

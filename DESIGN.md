@@ -97,6 +97,24 @@ the project and must do something real.
 Transparent, ink line at the bottom only. On focus the line turns oxide and
 doubles. The label sits above, in mono.
 
+### The header: Salto de Riñinahue
+
+Diego comes from Riñinahue, so the page opens on its waterfall: one scene, one
+light, from the forest on the left to the river leaving on the right.
+
+- `scripts/horizon/falls.py` draws it after Diego's own footage and photos taken
+  from the water. Change the script, never the SVG.
+- The geography is real: the river's low, wide fall on the left, the mossy
+  buttress, the free fall in front of the cave, the basalt wall, the stone beach.
+- Ridges catch the light, the feet of the slopes are dark.
+- Depth comes from line weight: heavy boulders in front, hairline mountains at the
+  back. They stay below the name.
+- Shade is made of strokes, never greys. Leaves have no closed outline.
+- The name is the title. It stands in the open sky and nothing crosses it.
+- Ink and paper, and violet as the only colour: the far cordillera, its
+  reflection and the light on the water. No oxide here: it belongs to buttons.
+- Only the water moves, and it moves as strokes: nothing in it is a perfect curve.
+
 ### Codes to scan
 
 Always dark modules on a lighter ground, never inverted: some phone cameras

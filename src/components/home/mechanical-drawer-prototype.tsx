@@ -20,6 +20,7 @@ import { GeoGreenPhotoCard } from "@/components/home/geogreen-photo-card";
 import { GeoGreenTelemetryDiagram } from "@/components/home/geogreen-telemetry-diagram";
 import { NemMemoryCard } from "@/components/home/nem-memory-card";
 import { NemMemoryDiagram } from "@/components/home/nem-memory-diagram";
+import { SaltoMasthead } from "@/components/home/salto-masthead";
 import { PersonalArchive } from "@/components/home/personal-archive";
 
 /* ssr:false because the arena is client-only anyway: it reads the session
@@ -73,12 +74,10 @@ const COPY = {
     profileNav: "PERFIL",
     arenaNav: "ARENA",
     languageLabel: "Cambiar idioma",
-    kicker: "DIEGO OBANDO",
-    headline: "PROGRAMADOR Y DOCENTE",
+    kicker: "Diego Obando",
+    headline: "Programador y docente",
     role: "PYTHON. GO. TYPESCRIPT.",
-    trajectory: "TRAYECTORIA",
     years: "2018—HOY",
-    region: "SUR DE CHILE",
     projectWord: "PROYECTO",
     projectHeading: "ARCHIVO DE PROYECTOS",
     projectNavigationLabel: "Seleccionar proyecto",
@@ -214,12 +213,10 @@ const COPY = {
     profileNav: "PROFILE",
     arenaNav: "ARENA",
     languageLabel: "Change language",
-    kicker: "DIEGO OBANDO",
-    headline: "PROGRAMMER AND TEACHER",
+    kicker: "Diego Obando",
+    headline: "Programmer and teacher",
     role: "PYTHON. GO. TYPESCRIPT.",
-    trajectory: "TRAJECTORY",
     years: "2018—NOW",
-    region: "SOUTHERN CHILE",
     projectWord: "PROJECT",
     projectHeading: "PROJECT ARCHIVE",
     projectNavigationLabel: "Select project",
@@ -760,19 +757,13 @@ export function MechanicalDrawerPrototype() {
           </nav>
 
           <div className="drawer-board__content" data-section={activeSection}>
-            <header className="prototype-masthead">
-              <div>
-                <p className="prototype-kicker">{t.kicker}</p>
-                <h1 id="prototype-title">{t.headline}</h1>
-                <p className="prototype-role">{t.role}</p>
-              </div>
-
-              <div className="prototype-issue">
-                <span>{t.trajectory}</span>
-                <strong>{t.years}</strong>
-                <small>{t.region}</small>
-              </div>
-            </header>
+            <SaltoMasthead
+              locale={locale}
+              name={t.kicker}
+              role={t.headline}
+              tools={t.role}
+              since={t.years}
+            />
 
             <div className="section-stage" data-section={activeSection}>
             <section
