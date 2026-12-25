@@ -61,7 +61,7 @@ const COPY = {
     stats: [
       ["RIVALES", "22"],
       ["HEURÍSTICAS", "06"],
-      ["GENERACIONES", "15"],
+      ["GENERACIONES", "16"],
       ["VICTORIAS", "85"]
     ],
     signInTitle: "FICHA DE INGRESO",
@@ -146,7 +146,7 @@ const COPY = {
     stats: [
       ["RIVALS", "22"],
       ["HEURISTICS", "06"],
-      ["GENERATIONS", "15"],
+      ["GENERATIONS", "16"],
       ["WINS", "85"]
     ],
     signInTitle: "ENTRY FORM",

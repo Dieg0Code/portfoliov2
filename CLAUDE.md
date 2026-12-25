@@ -85,7 +85,9 @@ Scroll-section detection in `home-page.tsx` uses `requestAnimationFrame`-throttl
 Defined in `DESIGN.md`. Key rules that affect code:
 - **Zero border-radius** everywhere.
 - **Tonal stacking** instead of shadows (use `--surface-container-low` / `--surface-container`).
-- Palette: Bone White `#fcf9f1` (`--surface`) and Black `#0f0f10` (`--ink`).
+- Palette: Bone White `#fcf9f1`, Black `#0f0f10`, oxide `#b8471e` (what you can press) and violet `#7862d8` (the machine).
+- The home uses the `--plate-*` tokens in `src/app/mechanical-drawer.css`; other pages use `globals.css`.
+- Every project has a card that flips, built on `project-flip-card.tsx` (Ataxx has its own, `ataxx-play-card.tsx`).
 - Design tokens are CSS custom properties in `src/app/globals.css`; use them, do not hardcode hex values.
 - Typography: Inter for body/display, Space Mono / Space Grotesk for labels and technical metadata.
 

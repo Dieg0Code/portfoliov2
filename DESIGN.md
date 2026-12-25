@@ -1,100 +1,138 @@
-# Design System Strategy: The Archive Aesthetic
+# The Archive Aesthetic
 
-## 1. Overview & Creative North Star
-**Creative North Star: "The Digital Curator"**
-This design system moves away from the fluid, rounded "app-like" web and returns to the tactile authority of a high-end physical archive or a modernist gallery catalog. It is a system built on the tension between the organic warmth of Bone White and the cold, surgical precision of terminal-inspired typography.
+How this portfolio looks and why. When the page and this file disagree, one of
+them is wrong: fix it, do not add a third way.
 
-The "Archive Aesthetic" rejects the generic "SaaS-look" by embracing **Brutalist Minimalism**. We do not use shadows to create depth; we use tonal stacking and razor-sharp architectural lines. By abandoning border radii entirely, we lean into a structural, uncompromising aesthetic that feels both retro-technical and sophisticatedly modern.
+## 1. The idea
 
----
+A technical archive that works. The page reads like a drawer of printed plates:
+bone paper, black ink, registration marks, monospaced labels. What sets it apart
+from a poster is that the plates do something. A drawer slides, a card turns, a
+game answers, a phone becomes a microphone.
 
-## 2. Colors: Tonal Architecture
-The palette is a dialogue between extreme light and deep dark. We do not use vibrant colors; we use "ink" and "paper."
+- **Sober, not empty.** Complexity is welcome when it is real: a diagram of the
+  actual system, a real photo, a live connection. Never decoration that imitates it.
+- **Personal, not generic.** Each project shows something only it could show.
+- **Plain words.** No slogans. Say what the thing is.
 
-### The "No-Line" Rule
-Traditional 1px solid borders for sectioning are strictly prohibited. Layout boundaries must be defined through **Background Color Shifts**. To separate a section, transition from `surface` to `surface-container-low`. Use the `outline` token only for structural skeletal frames, never as a decorative container outline.
+## 2. Colour
 
-### Surface Hierarchy & Nesting
-Treat the UI as a series of stacked sheets of fine, heavy-weight paper. 
-- **Base Layer:** `surface` (#fcf9f1) for the main canvas.
-- **Content Blocks:** Use `surface-container` tiers to create hierarchy. A project description might sit on `surface-container-low`, while a code snippet or detail card sits on `surface-container-high`.
-- **The Depth Exception:** While shadows are generally avoided, "Glassmorphism" is permitted for persistent floating navigation. Use `surface` at 80% opacity with a `20px` backdrop-blur to allow the content beneath to bleed through, softening the brutalist edges without losing the sharp 0px silhouette.
+Two materials and two inks. Tokens live in `src/app/mechanical-drawer.css`;
+never write a hex value in a rule.
 
-### 2.1 The Accent Stamp
-The palette admits exactly one accent — **International Orange `#b8471e`** — used as a stamp, not as a theme. Think of the red wax seal on an archivist's envelope: rare, intentional, and reserved for signaling state (live data, active section, focus ring, warnings). If the accent appears in more than three places within a single viewport, it has lost its job. Never use it for backgrounds, body text, primary CTAs, or micrographic assets — the CTA remains ink, and the archive's voice remains bone-and-ink first.
+| Token | Value | Job |
+|---|---|---|
+| `--plate-paper` | `#fcf9f1` | Main surface, cards |
+| `--plate-paper-deep` | `#eee8db` | Second sheet, hover of a paper card |
+| `--plate-ink` | `#0f0f10` | Text, frames, dark surfaces |
+| `--plate-oxide` | `#b8471e` | **What you can press**, and where you are |
+| `--plate-machine` | `#7862d8` | **The machine**: offsets, progress, system marks |
+| `--plate-grey` | `#8a8273` | Lines and inactive marks |
 
-Variants: `--accent` (base), `--accent-soft` (hover), `--accent-deep` (pressed / on-dark), `--accent-wash` (8% tint fills), `--accent-line` (35% tint borders).
+**Oxide means action.** Every main button is oxide, along with the drawer handle,
+the active section and numbering. It is never a page background and never fills a
+block that does nothing.
 
-### Signature Textures
-To add "soul" to the minimalist palette, use a very subtle noise grain overlay (3-5% opacity) across the `background`. For primary CTAs, use a subtle linear gradient from `primary` (#000000) to `primary-container` (#3c3b3b) at a 45-degree angle. This creates a "lathe-cut" metallic feel that feels more premium than a flat hex code.
+**Violet never asks for a click.** It accompanies: the hard offset under a button,
+the category line, progress, the rival's pieces.
 
----
+**Small text** uses the `-text` variants (`--plate-oxide-text`,
+`--plate-machine-text`, `--plate-grey-text`), which reach 4.5:1 on paper. On ink
+they are remapped to the `-bright` variants. The bright pair can also be a
+coloured ground, always with ink on top.
 
-## 3. Typography: The Modernist Monotype
-The typography is a study in contrast: high-impact, clean Sans-Serif headers meet the technical precision of Monospaced labels.
+**One exception:** the `--plate-signal-*` greens, ambers and reds belong to
+GeoGreen, because its hardware has a real traffic light.
 
-- **Display & Headlines (`Inter`):** These are the "Art Directors" of the page. Large, bold, and tightly tracked. They should feel like lead-type printing.
-- **Labels & Navigation (`Space Grotesk` or Monospaced):** These are the "Technicians." Every detail, metadata point, and navigation link must be in a monospaced font to evoke the terminal aesthetic.
-- **Hierarchy of Authority:** 
-    - `display-lg` is reserved for project titles.
-    - `label-md` (Monospace) is used for "01 // INTRODUCTION" style headers to ground the design in a modernist system.
+Pages outside the home (`/library`, `/blog`) use the tokens in `globals.css`.
+`--accent` there is the same oxide.
 
----
+## 3. Type
 
-## 4. Elevation & Depth: Tonal Layering
-In this system, "Elevation" is not height; it is "Weight." 
+- **Inter**, very heavy and tight, for titles. Regular for paragraphs.
+- **Space Mono**, capitals, for labels, buttons, data and navigation.
+- **Condensed** for section titles.
+- Nothing the visitor needs to read goes below 10px. Text inside a diagram may.
+- Form inputs are at least 16px on phones, or iOS zooms in.
 
-### The Layering Principle
-Depth is achieved by stacking `surface-container` tiers. 
-- **Level 0 (Floor):** `surface-container-lowest`
-- **Level 1 (Card):** `surface-container-low`
-- **Level 2 (In-Card Detail):** `surface-container`
+## 4. Shape and depth
 
-### The "Ghost Border" Fallback
-If a visual separator is required for accessibility (e.g., in a high-density list), use a **Ghost Border**. This is a 1px line using `outline-variant` at 15% opacity. It should be barely perceptible, felt rather than seen.
+- **Square corners** on every surface, button and field. Circles only when the
+  thing is round: pieces, nodes, registration marks, status lights.
+- **No blurred shadows** on panels or buttons. Depth is a hard offset: violet
+  under something you can press, translucent ink under a panel.
+- **1px ink lines** frame plates and divide the drawer. Inside a plate, prefer
+  space or a change of paper over another line.
+- The home **never scrolls**. Everything fits at 1366×641 and on a 360×640 phone.
 
-### Interactive Depth
-When an element is hovered (like a card), do not use a shadow. Instead, shift the background color from `surface` to `surface-container-highest` or apply a 1px `primary` border. This "Internal Expansion" is more consistent with the brutalist aesthetic than an external shadow.
+## 5. Components
 
----
+### Button
 
-## 5. Components: The Brutalist Toolkit
+Oxide label in mono capitals, 1px ink edge, hard violet offset. Hover lifts it
+1px and grows the offset; pressing sinks it. A project button adds a paper cell
+on the right, and only that cell is personal:
 
-### Buttons (Sharp & Intentional)
-- **Primary:** `primary` background, `on-primary` text. 0px border-radius. Padding: `12px 24px`. Text must be `label-md` (Monospace, All-Caps).
-- **Secondary:** `surface` background, 1px `outline` border. On hover, the background fills to `primary` and text flips to `on-primary`.
-- **Tertiary:** Text-only, monospaced, with a 1px `primary` underline that grows on hover.
+| Project | Button | Cell |
+|---|---|---|
+| Ataxx Zero | JUGAR | Entry icon |
+| Aula Subtitulada | SUBTITÚLAME | A voice |
+| GeoGreen | VER FOTOS | The traffic light, filling up |
+| nem | RECUÉRDAME | A waiting prompt |
 
-### Input Fields
-- **Default:** Transparent background with a 1px `outline-variant` bottom-border only. 
-- **Focus:** The bottom-border transitions to `primary` and 2px thickness. No rounded corners. Labels sit above the field in `label-sm` monospaced.
+Secondary actions are paper with an ink edge, or underlined text.
 
-### Lists & Tables
-- **Prohibition:** Forbid divider lines. Use `surface-container` alternating row colors (zebra striping) or generous vertical whitespace (e.g., 32px) to define list items.
-- **The "Terminal" List:** Use monospaced font for all list data to maintain the archival vibe.
+### Flip card
 
-### Cards
-- Cards must have **0px border-radius**. 
-- Background: `surface-container-low`.
-- Content should be padded by at least `32px` to emphasize the "minimalist" vibe.
+The front is the same for all: paper, status, stack, button. The back belongs to
+the project and must do something real.
 
-### Signature Component: The "Data-Header"
-For every page or section, include a small monospaced "Metadata Block" in the top right:
-> `LOC: /PROJECTS/01`
-> `STATUS: COMPLETED`
-> `TS: 2023.10.12`
-This reinforces the retro-modern terminal theme.
+- Escape and a visible × turn it back; focus travels with the turn.
+- The hidden side is `inert`.
+- Nothing loads or connects until the card is turned.
+- Say where data goes when there is any ("only in your browser").
 
----
+### Fields
 
-## 6. Do’s and Don’ts
+Transparent, ink line at the bottom only. On focus the line turns oxide and
+doubles. The label sits above, in mono.
 
-### Do:
-- **Do** use intentional asymmetry. Offset images by 20px from the text grid to create a bespoke, editorial feel.
-- **Do** lean into "Overlapping." Let a monospaced label slightly overlap the edge of a sharp-cornered image.
-- **Do** use generous whitespace. If you think there is enough space, double it.
+### The header: Salto de Riñinahue
 
-### Don't:
-- **Don't** use border-radius. Not even 2px. Sharpness is the brand.
-- **Don't** use standard drop shadows. If depth is needed, use a "Hard Shadow" (0px blur, 4px offset, `primary` color at 10% opacity) to mimic offset printing.
-- **Don't** use icons unless they are stroke-based and technical (e.g., `1px` weight). Avoid filled, "bubbly" icon sets.
+Diego comes from Riñinahue, so the page opens on its waterfall: one scene, one
+light, from the forest on the left to the river leaving on the right.
+
+- `scripts/horizon/falls.py` draws it after Diego's own footage and photos taken
+  from the water. Change the script, never the SVG.
+- The geography is real: the river's low, wide fall on the left, the mossy
+  buttress, the free fall in front of the cave, the basalt wall, the stone beach.
+- Ridges catch the light, the feet of the slopes are dark.
+- Depth comes from line weight: heavy boulders in front, hairline mountains at the
+  back. They stay below the name.
+- Shade is made of strokes, never greys. Leaves have no closed outline.
+- The name is the title. It stands in the open sky and nothing crosses it.
+- Ink and paper, and violet as the only colour: the far cordillera, its
+  reflection and the light on the water. No oxide here: it belongs to buttons.
+- Only the water moves, and it moves as strokes: nothing in it is a perfect curve.
+
+### Codes to scan
+
+Always dark modules on a lighter ground, never inverted: some phone cameras
+cannot read those. Test by decoding a screenshot, not by eye.
+
+### Photos
+
+Real ones, cropped to the subject. Keep the audience and students out of frame
+unless they agreed to appear.
+
+## 6. Motion
+
+Motion explains a change: a drawer opens, a card turns, a voice arrives. Loops
+are small and stay inside a mark. Everything respects `prefers-reduced-motion`.
+
+## 7. Before calling it done
+
+- Seen at 1366×641, 1440×900, 390×844 and 360×640, in Spanish and English.
+- No scroll on the home, no text covered by a button.
+- Usable with the keyboard, with visible focus.
+- No new colour, corner or shadow outside this file.

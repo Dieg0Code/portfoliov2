@@ -5,6 +5,18 @@
   --plate-oxide: #b8471e;
   --plate-machine: #7862d8;
   --plate-grey: #8a8273;
+  /* Text-only tones: small copy needs 4.5:1, which the base hues miss. */
+  --plate-oxide-text: #b04219;
+  --plate-machine-text: #6048c4;
+  --plate-grey-text: #686052;
+  /* Bright pair: text on ink, or a coloured ground under ink. */
+  --plate-oxide-bright: #e0683c;
+  --plate-machine-bright: #a493f0;
+  --plate-grey-bright: #a89f8e;
+  /* The prototype's traffic light. GeoGreen only. */
+  --plate-signal-low: #3f9a57;
+  --plate-signal-mid: #e5b53c;
+  --plate-signal-high: #e0523a;
   --plate-line: rgba(15, 15, 16, 0.24);
   --plate-mono: "Space Mono", "Cascadia Mono", Consolas, monospace;
   --plate-sans: Inter, "Helvetica Neue", Arial, sans-serif;
@@ -71,7 +83,7 @@ body:has(.drawer-lab) {
   background: var(--plate-ink);
   color: var(--plate-paper);
   font-family: var(--plate-mono);
-  font-size: 0.69rem;
+  font-size: 0.716rem;
   letter-spacing: 0.05em;
   white-space: nowrap;
 }
@@ -112,7 +124,7 @@ body:has(.drawer-lab) {
   color: var(--plate-paper);
   cursor: pointer;
   font: inherit;
-  font-size: 0.58rem;
+  font-size: 0.7rem;
 }
 
 .language-switch button + button {
@@ -155,15 +167,15 @@ body:has(.drawer-lab) {
   align-items: baseline;
   justify-content: space-between;
   padding: 0 16px 14px;
-  color: var(--plate-grey);
+  color: var(--plate-grey-text);
   font-family: var(--plate-mono);
-  font-size: 0.56rem;
+  font-size: 0.697rem;
   letter-spacing: 0.1em;
 }
 
 .section-selector__header strong {
   color: var(--plate-paper);
-  font-size: 0.68rem;
+  font-size: 0.714rem;
 }
 
 .section-selector__options {
@@ -220,7 +232,7 @@ body:has(.drawer-lab) {
   border-radius: 0;
   padding: 12px 13px 12px 16px;
   background: transparent;
-  color: var(--plate-grey);
+  color: var(--plate-grey-text);
   font-family: var(--plate-mono);
   text-align: left;
 }
@@ -230,19 +242,19 @@ body:has(.drawer-lab) {
 }
 
 .section-selector__options button > span {
-  color: var(--plate-oxide);
-  font-size: 0.56rem;
+  color: var(--plate-oxide-text);
+  font-size: 0.697rem;
 }
 
 .section-selector__options button strong {
   overflow: hidden;
-  font-size: clamp(0.56rem, 0.75vw, 0.7rem);
+  font-size: clamp(0.697rem, 0.75vw, 0.717rem);
   letter-spacing: 0.04em;
   text-overflow: ellipsis;
 }
 
 .section-selector__options button i {
-  color: var(--plate-machine);
+  color: var(--plate-machine-text);
   font-size: 0.8rem;
   font-style: normal;
   opacity: 0;
@@ -271,9 +283,9 @@ body:has(.drawer-lab) {
 .section-selector > p {
   align-self: end;
   padding: 0 16px;
-  color: var(--plate-grey);
+  color: var(--plate-grey-text);
   font-family: var(--plate-mono);
-  font-size: 0.49rem;
+  font-size: 0.687rem;
   letter-spacing: 0.08em;
   line-height: 1.5;
 }
@@ -311,13 +323,11 @@ body:has(.drawer-lab) {
 
 .section-panel--profile {
   border-left: 7px solid var(--plate-machine);
-  box-shadow: -18px 0 30px rgba(15, 15, 16, 0.22);
   transform: translateX(104%);
 }
 
 .section-panel--arena {
   border-left: 7px solid var(--plate-oxide);
-  box-shadow: -18px 0 30px rgba(15, 15, 16, 0.22);
   transform: translateX(104%);
 }
 
@@ -343,76 +353,6 @@ body:has(.drawer-lab) {
   transform: none;
 }
 
-.prototype-masthead {
-  display: grid;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-  grid-template-columns: minmax(0, 1fr) minmax(250px, 0.3fr);
-  border-bottom: 1px solid var(--plate-ink);
-}
-
-.prototype-masthead > div:first-child {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  justify-content: center;
-  padding: clamp(20px, 3vw, 44px);
-}
-
-.prototype-kicker,
-.prototype-role {
-  color: var(--plate-oxide);
-  font-family: var(--plate-mono);
-  font-size: clamp(0.58rem, 0.75vw, 0.72rem);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-
-.prototype-masthead h1 {
-  margin: 8px 0 10px;
-  font-family: var(--plate-condensed);
-  font-size: clamp(2rem, 3.2vw, 3.5rem);
-  font-stretch: condensed;
-  font-weight: 900;
-  letter-spacing: -0.065em;
-  line-height: 0.86;
-  white-space: nowrap;
-}
-
-.prototype-role {
-  color: var(--plate-ink);
-}
-
-.prototype-issue {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  container-type: inline-size;
-  border-left: 1px solid var(--plate-ink);
-  padding: clamp(18px, 2.2vw, 34px);
-  font-family: var(--plate-condensed);
-}
-
-.prototype-issue span,
-.prototype-issue small {
-  font-family: var(--plate-mono);
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-
-.prototype-issue strong {
-  margin: 4px 0 12px;
-  color: var(--plate-oxide);
-  font-family: var(--plate-condensed);
-  font-size: clamp(2.4rem, 3.35vw, 4.6rem);
-  font-size: clamp(2.4rem, 19cqi, 4.6rem);
-  letter-spacing: -0.075em;
-  line-height: 0.9;
-  white-space: nowrap;
-}
-
 .mechanism {
   display: grid;
   min-height: 0;
@@ -431,9 +371,9 @@ body:has(.drawer-lab) {
 
 .mechanism__heading span,
 .mechanism__state span {
-  color: var(--plate-oxide);
+  color: var(--plate-oxide-text);
   font-family: var(--plate-mono);
-  font-size: 0.61rem;
+  font-size: 0.704rem;
   font-weight: 700;
   letter-spacing: 0.1em;
 }
@@ -534,8 +474,8 @@ body:has(.drawer-lab) {
 .project-register button > span {
   grid-row: 1 / 3;
   align-self: center;
-  color: var(--plate-oxide);
-  font-size: 0.56rem;
+  color: var(--plate-oxide-text);
+  font-size: 0.697rem;
   font-weight: 700;
 }
 
@@ -548,13 +488,13 @@ body:has(.drawer-lab) {
 
 .project-register button strong {
   align-self: end;
-  font-size: clamp(0.57rem, 0.75vw, 0.7rem);
+  font-size: clamp(0.699rem, 0.75vw, 0.717rem);
   letter-spacing: 0.04em;
 }
 
 .project-register button small {
-  color: var(--plate-grey);
-  font-size: 0.43rem;
+  color: var(--plate-grey-text);
+  font-size: 0.679rem;
   letter-spacing: 0.06em;
 }
 
@@ -562,8 +502,8 @@ body:has(.drawer-lab) {
   grid-column: 3;
   grid-row: 1 / 3;
   align-self: center;
-  color: var(--plate-machine);
-  font-size: 0.48rem;
+  color: var(--plate-machine-text);
+  font-size: 0.686rem;
   font-style: normal;
 }
 
@@ -581,18 +521,18 @@ body:has(.drawer-lab) {
 
 .project-register button:disabled {
   cursor: default;
-  color: color-mix(in srgb, var(--plate-grey) 72%, var(--plate-paper));
+  color: color-mix(in srgb, var(--plate-grey-text) 72%, var(--plate-paper));
 }
 
 .project-register button:disabled > span,
 .project-register button:disabled i {
-  color: var(--plate-grey);
+  color: var(--plate-grey-text);
   opacity: 0.62;
 }
 
 .project-register button:disabled:hover {
   background: transparent;
-  color: color-mix(in srgb, var(--plate-grey) 72%, var(--plate-paper));
+  color: color-mix(in srgb, var(--plate-grey-text) 72%, var(--plate-paper));
 }
 
 .project-drawer {
@@ -687,15 +627,15 @@ body:has(.drawer-lab) {
 
 .cavity-facts dt,
 .cavity-evidence-link span {
-  color: var(--plate-oxide);
+  color: var(--plate-oxide-text);
   font-family: var(--plate-mono);
-  font-size: 0.56rem;
+  font-size: 0.697rem;
   letter-spacing: 0.08em;
 }
 
 .cavity-facts dd {
   font-family: var(--plate-mono);
-  font-size: clamp(0.55rem, 0.72vw, 0.69rem);
+  font-size: clamp(0.696rem, 0.72vw, 0.716rem);
   line-height: 1.35;
 }
 
@@ -708,14 +648,14 @@ body:has(.drawer-lab) {
   padding-top: 12px;
   color: var(--plate-paper);
   font-family: var(--plate-mono);
-  font-size: 0.62rem;
+  font-size: 0.706rem;
   opacity: var(--drawer-progress);
   transition: opacity 180ms linear;
 }
 
 .cavity-evidence-link:hover,
 .cavity-evidence-link:focus-visible {
-  color: var(--plate-machine);
+  color: var(--plate-machine-text);
 }
 
 .project-drawer__face {
@@ -872,7 +812,7 @@ body:has(.drawer-lab) {
 
 .drawer-latch__verb {
   font-family: var(--plate-mono);
-  font-size: 0.58rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.12em;
 }
@@ -2738,9 +2678,9 @@ body:has(.drawer-lab) {
 .drawer-project-copy > span,
 .drawer-project-meta span,
 .drawer-project-meta small {
-  color: var(--plate-machine);
+  color: var(--plate-machine-text);
   font-family: var(--plate-mono);
-  font-size: 0.59rem;
+  font-size: 0.701rem;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
@@ -2781,7 +2721,7 @@ body:has(.drawer-lab) {
 }
 
 .drawer-project-meta small {
-  color: var(--plate-grey);
+  color: var(--plate-grey-text);
 }
 
 .ataxx-play-card {
@@ -3462,7 +3402,7 @@ body:has(.drawer-lab) {
   border-top: 1px solid var(--plate-ink);
   padding-top: 12px;
   font-family: var(--plate-mono);
-  font-size: 0.6rem;
+  font-size: 0.703rem;
   letter-spacing: 0.06em;
 }
 
@@ -3473,7 +3413,7 @@ body:has(.drawer-lab) {
 }
 
 .mechanism__instruction-mark {
-  color: var(--plate-oxide);
+  color: var(--plate-oxide-text);
   font-weight: 700;
 }
 
@@ -3505,14 +3445,14 @@ body:has(.drawer-lab) {
   border-top: 1px solid var(--plate-ink);
   padding: 0 clamp(20px, 3vw, 46px);
   font-family: var(--plate-mono);
-  font-size: 0.56rem;
+  font-size: 0.697rem;
   letter-spacing: 0.08em;
   overflow: hidden;
   white-space: nowrap;
 }
 
 .prototype-footer span:nth-child(2) {
-  color: var(--plate-oxide);
+  color: var(--plate-oxide-text);
   text-align: center;
 }
 
@@ -3655,11 +3595,11 @@ body:has(.drawer-lab) {
   /* Three tabs share the width a pair used to have, so the labels shrink
      rather than truncating "PROYECTOS" into "PROYECT…". */
   .section-selector__options button strong {
-    font-size: clamp(0.46rem, 2.4vw, 0.6rem);
+    font-size: clamp(0.646rem, 2.4vw, 0.686rem);
   }
 
   .section-selector__options button > span {
-    font-size: 0.44rem;
+    font-size: 0.64rem;
   }
 
   .section-selector__options button i {
@@ -3675,26 +3615,9 @@ body:has(.drawer-lab) {
     display: none;
   }
 
-  .prototype-masthead {
-    grid-template-columns: 1fr;
-  }
-
-  .prototype-issue {
-    display: none;
-  }
-
   .drawer-board__content {
     height: 100%;
     grid-template-rows: clamp(170px, 28svh, 230px) minmax(0, 1fr) 36px;
-  }
-
-  .prototype-masthead > div:first-child {
-    padding: 28px 20px;
-  }
-
-  .prototype-masthead h1 {
-    font-size: clamp(2rem, 8.5vw, 3rem);
-    white-space: normal;
   }
 
   .mechanism {
@@ -3713,11 +3636,11 @@ body:has(.drawer-lab) {
   }
 
   .project-register button > span {
-    font-size: 0.48rem;
+    font-size: 0.651rem;
   }
 
   .project-register button strong {
-    font-size: clamp(0.48rem, 1.7vw, 0.62rem);
+    font-size: clamp(0.651rem, 1.7vw, 0.691rem);
   }
 
   .project-register button small {
@@ -3725,7 +3648,7 @@ body:has(.drawer-lab) {
   }
 
   .project-register button i {
-    font-size: 0.42rem;
+    font-size: 0.634rem;
   }
 
   .project-drawer {
@@ -3815,7 +3738,7 @@ body:has(.drawer-lab) {
   }
 
   .drawer-project-copy p {
-    font-size: 0.62rem;
+    font-size: 0.691rem;
     line-height: 1.35;
   }
 
@@ -3883,18 +3806,6 @@ body:has(.drawer-lab) {
     grid-template-rows: clamp(132px, 27vh, 175px) minmax(0, 1fr) 32px;
   }
 
-  .prototype-masthead > div:first-child {
-    padding: 16px 34px;
-  }
-
-  .prototype-masthead h1 {
-    font-size: clamp(2.2rem, 3.6vw, 3.5rem);
-  }
-
-  .prototype-issue {
-    padding: 16px 26px;
-  }
-
   .mechanism {
     padding: 10px 34px;
   }
@@ -3955,29 +3866,6 @@ body:has(.drawer-lab) {
 
   .section-selector > p {
     display: none;
-  }
-
-  .prototype-masthead > div:first-child {
-    padding: 8px 24px;
-  }
-
-  .prototype-kicker,
-  .prototype-role {
-    font-size: 0.52rem;
-  }
-
-  .prototype-masthead h1 {
-    margin-block: 4px;
-    font-size: clamp(2rem, 3vw, 3rem);
-  }
-
-  .prototype-issue {
-    padding: 8px 20px;
-  }
-
-  .prototype-issue strong {
-    margin-block: 2px 6px;
-    font-size: clamp(2rem, 3.4vw, 3.2rem);
   }
 
   .mechanism {
@@ -4125,25 +4013,11 @@ body:has(.drawer-lab) {
 
   .section-selector__header {
     padding-inline: 9px;
-    font-size: 0.48rem;
+    font-size: 0.651rem;
   }
 
   .section-selector__options button {
     padding: 5px 10px;
-  }
-
-  .prototype-masthead > div:first-child {
-    padding: 10px 16px;
-  }
-
-  .prototype-kicker,
-  .prototype-role {
-    font-size: 0.5rem;
-  }
-
-  .prototype-masthead h1 {
-    margin-block: 5px;
-    font-size: clamp(2rem, 5vw, 3rem);
   }
 
   .mechanism {
@@ -4166,7 +4040,7 @@ body:has(.drawer-lab) {
 
   .project-register button > span,
   .project-register button strong {
-    font-size: 0.45rem;
+    font-size: 0.643rem;
   }
 
   .drawer-latch {
@@ -4185,32 +4059,18 @@ body:has(.drawer-lab) {
   .mechanism__instructions {
     min-height: 18px;
     padding-top: 4px;
-    font-size: 0.5rem;
+    font-size: 0.657rem;
   }
 
   .prototype-footer {
     padding-inline: 14px;
-    font-size: 0.46rem;
+    font-size: 0.646rem;
   }
 }
 
 @media (max-width: 900px) and (max-height: 520px) {
-  .prototype-role {
-    display: none;
-  }
-
   .drawer-board__content {
     grid-template-rows: 82px minmax(0, 1fr) 24px;
-  }
-
-  .prototype-masthead > div:first-child {
-    padding-block: 7px;
-  }
-
-  .prototype-masthead h1 {
-    margin-block: 3px;
-    font-size: clamp(1.45rem, 4vw, 2.2rem);
-    white-space: nowrap;
   }
 
   .mechanism__heading {
@@ -4301,22 +4161,12 @@ body:has(.drawer-lab) {
   .ataxx-result-strip strong {
     font-size: 0.72rem;
   }
-
 }
 
 @media (max-width: 900px) and (max-height: 650px) and (orientation: landscape) {
-  .prototype-masthead h1 {
-    font-size: clamp(1.8rem, 4vw, 2.6rem);
-    white-space: nowrap;
-  }
 }
 
 @media (max-width: 360px) {
-  .prototype-masthead h1 {
-    font-size: 1.15rem;
-    letter-spacing: -0.055em;
-  }
-
   .project-register button {
     padding-inline: 5px;
   }
@@ -4567,7 +4417,7 @@ body:has(.drawer-lab) {
   padding: 4px 6px;
   background: var(--plate-ink);
   color: var(--plate-paper);
-  font-size: 0.48rem;
+  font-size: 0.686rem;
   font-style: normal;
 }
 
@@ -4584,15 +4434,15 @@ body:has(.drawer-lab) {
 
 .personal-archive__document-media small {
   align-self: end;
-  color: var(--plate-grey);
-  font-size: 0.48rem;
+  color: var(--plate-grey-text);
+  font-size: 0.686rem;
 }
 
 .personal-archive__document-media b {
   position: absolute;
   right: 15px;
   bottom: 13px;
-  color: var(--plate-oxide);
+  color: var(--plate-oxide-text);
   font-size: 1rem;
 }
 
@@ -4604,7 +4454,7 @@ body:has(.drawer-lab) {
   padding: 6px 7px;
   background: var(--plate-oxide);
   color: var(--plate-paper);
-  font-size: clamp(0.44rem, 0.53vw, 0.54rem);
+  font-size: clamp(0.68rem, 0.53vw, 0.694rem);
   letter-spacing: 0.04em;
 }
 
@@ -4658,15 +4508,15 @@ body:has(.drawer-lab) {
 
 .cv-access-panel__header > span {
   padding-left: 15px;
-  font-size: clamp(0.62rem, 0.78vw, 0.76rem);
+  font-size: clamp(0.706rem, 0.78vw, 0.76rem);
   font-weight: 800;
   letter-spacing: 0.06em;
 }
 
 .cv-access-panel__header > small {
   padding-right: 14px;
-  color: var(--plate-grey);
-  font-size: 0.56rem;
+  color: var(--plate-grey-text);
+  font-size: 0.697rem;
 }
 
 .cv-access-panel__header > button {
@@ -4729,7 +4579,7 @@ body:has(.drawer-lab) {
 .cv-access-panel__seal i {
   display: grid;
   place-items: center;
-  color: var(--plate-oxide);
+  color: var(--plate-oxide-text);
   font-size: 1.15rem;
   font-style: normal;
   font-weight: 800;
@@ -4738,7 +4588,7 @@ body:has(.drawer-lab) {
 .cv-access-panel__seal b {
   padding: 5px;
   border-top: 1px solid var(--plate-paper);
-  font-size: 0.56rem;
+  font-size: 0.697rem;
   text-align: center;
 }
 
@@ -4777,14 +4627,14 @@ body:has(.drawer-lab) {
 }
 
 .cv-access-panel__document dt {
-  color: var(--plate-oxide);
-  font-size: 0.52rem;
+  color: var(--plate-oxide-text);
+  font-size: 0.691rem;
   font-weight: 800;
 }
 
 .cv-access-panel__document dd {
   margin: 0;
-  font-size: 0.57rem;
+  font-size: 0.699rem;
   font-weight: 700;
   line-height: 1.45;
 }
@@ -4820,7 +4670,7 @@ body:has(.drawer-lab) {
 .cv-access-panel__form label > span,
 .cv-access-panel__form legend {
   padding: 0;
-  color: var(--plate-grey);
+  color: var(--plate-grey-text);
   font: 800 clamp(0.6rem, 0.72vw, 0.7rem) var(--plate-mono);
   letter-spacing: 0.055em;
 }
@@ -4828,18 +4678,19 @@ body:has(.drawer-lab) {
 .cv-access-panel__form input:not([type="checkbox"]) {
   width: 100%;
   min-height: 43px;
-  border: 1px solid var(--plate-line);
+  border: 0;
+  border-bottom: 1px solid var(--plate-ink);
   border-radius: 0;
-  padding: 9px 11px;
-  background: rgba(252, 249, 241, 0.84);
+  padding: 9px 2px;
+  background: transparent;
   color: var(--plate-ink);
   font-size: clamp(0.84rem, 1vw, 0.98rem);
 }
 
 .cv-access-panel__form input:not([type="checkbox"]):focus {
-  border-color: var(--plate-machine);
-  outline: 2px solid color-mix(in srgb, var(--plate-machine) 20%, transparent);
-  outline-offset: 0;
+  border-color: var(--plate-oxide);
+  outline: 0;
+  box-shadow: inset 0 -1px 0 var(--plate-oxide);
 }
 
 .cv-access-panel__contact-switch {
@@ -4897,7 +4748,7 @@ body:has(.drawer-lab) {
 .cv-access-panel__consent span {
   color: #4c473f !important;
   font-family: var(--plate-sans) !important;
-  font-size: clamp(0.68rem, 0.8vw, 0.78rem) !important;
+  font-size: clamp(0.714rem, 0.8vw, 0.78rem) !important;
   font-weight: 500 !important;
   letter-spacing: 0 !important;
   line-height: 1.38;
@@ -4947,7 +4798,7 @@ body:has(.drawer-lab) {
 
 .cv-access-panel__error {
   min-height: 18px;
-  color: var(--plate-oxide);
+  color: var(--plate-oxide-text);
   font: 700 0.68rem var(--plate-mono);
   line-height: 1.35;
 }
@@ -5020,7 +4871,7 @@ body:has(.drawer-lab) {
   }
 
   .cv-access-panel__consent span {
-    font-size: 0.68rem !important;
+    font-size: 0.714rem !important;
   }
 
   .cv-access-panel__submit {
@@ -5096,8 +4947,8 @@ body:has(.drawer-lab) {
 .personal-archive__heading > div > span {
   display: block;
   margin-bottom: 5px;
-  color: var(--plate-oxide);
-  font-size: clamp(0.5rem, 0.62vw, 0.62rem);
+  color: var(--plate-oxide-text);
+  font-size: clamp(0.689rem, 0.62vw, 0.706rem);
   font-weight: 800;
 }
 
@@ -5120,7 +4971,7 @@ body:has(.drawer-lab) {
   min-width: 94px;
   padding: 2px 0 2px 12px;
   border-left: 3px solid var(--plate-machine);
-  font-size: 0.53rem;
+  font-size: 0.693rem;
 }
 
 .personal-archive__cv-shortcut {
@@ -5164,13 +5015,13 @@ body:has(.drawer-lab) {
 }
 
 .personal-archive__cv-shortcut small {
-  color: var(--plate-grey);
+  color: var(--plate-grey-text);
   font: 800 0.46rem var(--plate-mono);
   letter-spacing: 0.04em;
 }
 
 .personal-archive__cv-shortcut span {
-  color: var(--plate-oxide);
+  color: var(--plate-oxide-text);
   font-size: 0.8rem;
   line-height: 1;
 }
@@ -5194,8 +5045,8 @@ body:has(.drawer-lab) {
 }
 
 .personal-archive__registration span {
-  color: var(--plate-oxide);
-  font-size: 0.5rem;
+  color: var(--plate-oxide-text);
+  font-size: 0.689rem;
   font-weight: 800;
 }
 
@@ -5248,7 +5099,7 @@ body:has(.drawer-lab) {
 }
 
 .personal-archive__note-mark {
-  color: var(--plate-oxide);
+  color: var(--plate-oxide-text);
   font-family: var(--plate-condensed);
   font-size: clamp(2.2rem, 4.7vw, 4.9rem);
   font-weight: 900;
@@ -5261,13 +5112,13 @@ body:has(.drawer-lab) {
   z-index: 1;
   max-width: 18rem;
   margin: auto 0;
-  font-size: clamp(0.64rem, 0.83vw, 0.82rem);
+  font-size: clamp(0.709rem, 0.83vw, 0.82rem);
   line-height: 1.45;
 }
 
 .personal-archive__note small {
-  color: var(--plate-machine);
-  font-size: clamp(0.43rem, 0.53vw, 0.53rem);
+  color: var(--plate-machine-text);
+  font-size: clamp(0.679rem, 0.53vw, 0.693rem);
   font-weight: 800;
   line-height: 1.35;
 }
@@ -5446,8 +5297,8 @@ body:has(.drawer-lab) {
   height: 23px;
   border: 1px solid var(--plate-ink);
   background: var(--plate-paper);
-  color: var(--plate-oxide);
-  font-size: 0.48rem;
+  color: var(--plate-oxide-text);
+  font-size: 0.686rem;
   font-weight: 900;
   place-items: center;
 }
@@ -5516,7 +5367,7 @@ body:has(.drawer-lab) {
   background: rgba(15, 15, 16, 0.82);
   color: var(--plate-paper);
   font-family: var(--plate-mono);
-  font-size: clamp(0.34rem, 0.42vw, 0.43rem);
+  font-size: clamp(0.666rem, 0.42vw, 0.679rem);
   font-weight: 900;
   letter-spacing: 0.06em;
   line-height: 1;
@@ -5538,7 +5389,7 @@ body:has(.drawer-lab) {
 
 .personal-archive__card-copy strong {
   overflow: hidden;
-  font-size: clamp(0.58rem, 0.7vw, 0.72rem);
+  font-size: clamp(0.7rem, 0.7vw, 0.72rem);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -5546,8 +5397,8 @@ body:has(.drawer-lab) {
 .personal-archive__card-copy small {
   overflow: hidden;
   margin-top: 3px;
-  color: var(--plate-grey);
-  font-size: clamp(0.38rem, 0.45vw, 0.46rem);
+  color: var(--plate-grey-text);
+  font-size: clamp(0.671rem, 0.45vw, 0.683rem);
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -5561,9 +5412,9 @@ body:has(.drawer-lab) {
   padding: 3px 5px;
   border: 1px solid var(--plate-machine);
   background: var(--plate-paper);
-  color: var(--plate-machine);
+  color: var(--plate-machine-text);
   font-family: var(--plate-mono);
-  font-size: 0.39rem;
+  font-size: 0.673rem;
   font-weight: 900;
   letter-spacing: 0.06em;
   line-height: 1;
@@ -5640,15 +5491,15 @@ body:has(.drawer-lab) {
   gap: 8px;
   min-height: 20px;
   padding: 1px 2px 5px;
-  color: var(--plate-oxide);
+  color: var(--plate-oxide-text);
   font-family: var(--plate-mono);
-  font-size: clamp(0.37rem, 0.45vw, 0.46rem);
+  font-size: clamp(0.67rem, 0.45vw, 0.683rem);
   font-weight: 900;
   letter-spacing: 0.065em;
 }
 
 .personal-archive__correspondence-header small {
-  color: var(--plate-machine);
+  color: var(--plate-machine-text);
   font: inherit;
 }
 
@@ -5689,8 +5540,8 @@ body:has(.drawer-lab) {
 
 .personal-archive__correspondence-copy > small {
   grid-column: 1 / -1;
-  color: var(--plate-machine);
-  font-size: clamp(0.35rem, 0.41vw, 0.42rem);
+  color: var(--plate-machine-text);
+  font-size: clamp(0.667rem, 0.41vw, 0.677rem);
   font-weight: 900;
   letter-spacing: 0.055em;
 }
@@ -5711,7 +5562,7 @@ body:has(.drawer-lab) {
   overflow: hidden;
   margin-top: 4px;
   font-family: var(--plate-sans);
-  font-size: clamp(0.46rem, 0.55vw, 0.56rem);
+  font-size: clamp(0.683rem, 0.55vw, 0.697rem);
   font-weight: 650;
   line-height: 1.25;
   -webkit-box-orient: vertical;
@@ -5721,8 +5572,8 @@ body:has(.drawer-lab) {
 .personal-archive__correspondence-copy > i {
   overflow: hidden;
   margin-top: 5px;
-  color: var(--plate-grey);
-  font-size: clamp(0.32rem, 0.38vw, 0.39rem);
+  color: var(--plate-grey-text);
+  font-size: clamp(0.663rem, 0.38vw, 0.673rem);
   font-weight: 800;
   letter-spacing: 0.04em;
   text-overflow: ellipsis;
@@ -5731,8 +5582,8 @@ body:has(.drawer-lab) {
 
 .personal-archive__correspondence-copy > b {
   margin-top: 5px;
-  color: var(--plate-oxide);
-  font-size: clamp(0.34rem, 0.4vw, 0.41rem);
+  color: var(--plate-oxide-text);
+  font-size: clamp(0.666rem, 0.4vw, 0.676rem);
   letter-spacing: 0.055em;
   white-space: nowrap;
 }
@@ -5760,8 +5611,8 @@ body:has(.drawer-lab) {
 .personal-archive__caption span {
   display: block;
   overflow: hidden;
-  color: var(--plate-oxide);
-  font-size: clamp(0.42rem, 0.5vw, 0.5rem);
+  color: var(--plate-oxide-text);
+  font-size: clamp(0.677rem, 0.5vw, 0.689rem);
   font-weight: 800;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -5769,7 +5620,7 @@ body:has(.drawer-lab) {
 
 .personal-archive__caption p {
   margin: 4px 0 0;
-  font-size: clamp(0.58rem, 0.7vw, 0.7rem);
+  font-size: clamp(0.7rem, 0.7vw, 0.717rem);
   font-weight: 650;
   line-height: 1.25;
 }
@@ -5779,11 +5630,11 @@ body:has(.drawer-lab) {
   min-height: 28px;
   align-items: end;
   grid-template-columns: repeat(3, 1fr);
-  font-size: clamp(0.42rem, 0.53vw, 0.53rem);
+  font-size: clamp(0.677rem, 0.53vw, 0.693rem);
 }
 
 .personal-archive__footer span:nth-child(2) {
-  color: var(--plate-oxide);
+  color: var(--plate-oxide-text);
   text-align: center;
 }
 
@@ -5874,12 +5725,12 @@ body:has(.drawer-lab) {
   }
 
   .personal-archive__note p {
-    font-size: clamp(0.54rem, 1.5vw, 0.7rem);
+    font-size: clamp(0.669rem, 1.5vw, 0.714rem);
     line-height: 1.35;
   }
 
   .personal-archive__note small {
-    font-size: 0.4rem;
+    font-size: 0.629rem;
   }
 
   .personal-archive__caption {
@@ -5906,7 +5757,7 @@ body:has(.drawer-lab) {
 
   .personal-archive__heading > div > span {
     margin-bottom: 2px;
-    font-size: 0.42rem;
+    font-size: 0.634rem;
   }
 
   .personal-archive__heading h2 {
@@ -5942,7 +5793,7 @@ body:has(.drawer-lab) {
 
   .personal-archive__cv-shortcut span {
     color: var(--plate-paper);
-    font-size: 0.65rem;
+    font-size: 0.7rem;
     line-height: 1;
   }
 
@@ -5952,11 +5803,11 @@ body:has(.drawer-lab) {
   }
 
   .personal-archive__registration span {
-    font-size: 0.38rem;
+    font-size: 0.623rem;
   }
 
   .personal-archive__registration strong {
-    font-size: 0.53rem;
+    font-size: 0.666rem;
   }
 
   .personal-archive__body {
@@ -5985,7 +5836,7 @@ body:has(.drawer-lab) {
     display: -webkit-box;
     overflow: hidden;
     margin: auto 0 0;
-    font-size: 0.46rem;
+    font-size: 0.646rem;
     line-height: 1.32;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 8;
@@ -6000,7 +5851,7 @@ body:has(.drawer-lab) {
     left: 7px;
     width: 17px;
     height: 17px;
-    font-size: 0.38rem;
+    font-size: 0.623rem;
   }
 
   .personal-archive__card-copy {
@@ -6009,19 +5860,19 @@ body:has(.drawer-lab) {
   }
 
   .personal-archive__card-copy strong {
-    font-size: 0.46rem;
+    font-size: 0.646rem;
   }
 
   .personal-archive__card-copy small {
     margin-top: 1px;
-    font-size: 0.32rem;
+    font-size: 0.606rem;
   }
 
   .personal-archive__correspondence-mark {
     top: 8px;
     right: 7px;
     padding: 2px 3px;
-    font-size: 0.3rem;
+    font-size: 0.6rem;
   }
 
   .personal-archive__table[data-correspondence="geogreen"]
@@ -6046,7 +5897,7 @@ body:has(.drawer-lab) {
   .personal-archive__correspondence-header {
     min-height: 15px;
     padding-bottom: 3px;
-    font-size: 0.3rem;
+    font-size: 0.6rem;
   }
 
   .personal-archive__correspondence-header small {
@@ -6058,7 +5909,7 @@ body:has(.drawer-lab) {
   }
 
   .personal-archive__correspondence-copy > small {
-    font-size: 0.33rem;
+    font-size: 0.609rem;
   }
 
   .personal-archive__correspondence-copy > strong {
@@ -6073,7 +5924,7 @@ body:has(.drawer-lab) {
 
   .personal-archive__correspondence-copy > b {
     margin-top: 4px;
-    font-size: 0.34rem;
+    font-size: 0.611rem;
   }
 
   .personal-archive__caption {
@@ -6083,14 +5934,14 @@ body:has(.drawer-lab) {
   }
 
   .personal-archive__caption span {
-    font-size: 0.34rem;
+    font-size: 0.611rem;
   }
 
   .personal-archive__caption p {
     display: -webkit-box;
     overflow: hidden;
     margin-top: 2px;
-    font-size: 0.44rem;
+    font-size: 0.64rem;
     line-height: 1.2;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
@@ -6098,7 +5949,7 @@ body:has(.drawer-lab) {
 
   .personal-archive__footer {
     min-height: 20px;
-    font-size: 0.34rem;
+    font-size: 0.611rem;
   }
 }
 
@@ -6127,7 +5978,7 @@ body:has(.drawer-lab) {
     max-width: none;
     margin: 0;
     overflow: visible;
-    font-size: 0.58rem;
+    font-size: 0.68rem;
     line-height: 1.35;
   }
 }
@@ -6154,7 +6005,7 @@ body:has(.drawer-lab) {
   }
 
   .personal-archive__note p {
-    font-size: clamp(0.56rem, 0.76vw, 0.7rem);
+    font-size: clamp(0.697rem, 0.76vw, 0.717rem);
   }
 
   .personal-archive__card-copy {
@@ -6349,7 +6200,7 @@ body:has(.drawer-lab) {
   border: 1px solid var(--plate-ink);
   margin: clamp(10px, 2.4vh, 26px);
   background: var(--plate-paper);
-  box-shadow: 0 18px 40px rgba(15, 15, 16, 0.13);
+  box-shadow: 8px 8px 0 rgba(15, 15, 16, 0.12);
 }
 
 .arena-gate__bar {
@@ -6362,13 +6213,13 @@ body:has(.drawer-lab) {
   background: var(--plate-ink);
   color: var(--plate-paper);
   font-family: var(--plate-mono);
-  font-size: 0.5rem;
+  font-size: 0.689rem;
   letter-spacing: 0.14em;
 }
 
 .arena-gate__bar small {
-  color: var(--plate-oxide);
-  font-size: 0.5rem;
+  color: var(--plate-oxide-text);
+  font-size: 0.689rem;
 }
 
 .arena-gate__body {
@@ -6409,7 +6260,8 @@ body:has(.drawer-lab) {
 
 .arena-gate__seal {
   display: grid;
-  width: 66px;
+  width: max-content;
+  min-width: 66px;
   height: 82px;
   grid-template-rows: 1fr auto;
   border: 1px solid var(--plate-paper);
@@ -6419,7 +6271,7 @@ body:has(.drawer-lab) {
 .arena-gate__seal i {
   display: grid;
   place-items: center;
-  color: var(--plate-oxide);
+  color: var(--plate-oxide-text);
   font-size: 1.4rem;
   font-style: normal;
   font-weight: 800;
@@ -6427,9 +6279,9 @@ body:has(.drawer-lab) {
 }
 
 .arena-gate__seal b {
-  padding: 4px;
+  padding: 4px 6px;
   border-top: 1px solid var(--plate-paper);
-  font-size: 0.46rem;
+  font-size: 0.683rem;
   letter-spacing: 0.08em;
   text-align: center;
 }
@@ -6471,8 +6323,8 @@ body:has(.drawer-lab) {
 }
 
 .arena-gate__stats dt {
-  color: var(--plate-oxide);
-  font-size: 0.5rem;
+  color: var(--plate-oxide-text);
+  font-size: 0.689rem;
   font-weight: 800;
   letter-spacing: 0.08em;
 }
@@ -6501,15 +6353,15 @@ body:has(.drawer-lab) {
 .arena-gate__form-head h3 {
   margin: 0 0 5px;
   font-family: var(--plate-mono);
-  font-size: 0.66rem;
+  font-size: 0.711rem;
   letter-spacing: 0.12em;
 }
 
 .arena-gate__form-head p {
   max-width: 44ch;
   margin: 0;
-  color: var(--plate-grey);
-  font-size: 0.68rem;
+  color: var(--plate-grey-text);
+  font-size: 0.714rem;
   line-height: 1.45;
 }
 
@@ -6523,15 +6375,15 @@ body:has(.drawer-lab) {
   display: flex;
   align-items: baseline;
   gap: 7px;
-  color: var(--plate-grey);
+  color: var(--plate-grey-text);
   font: 800 0.58rem var(--plate-mono);
   letter-spacing: 0.1em;
   transition: color 160ms ease;
 }
 
 .arena-gate__field > span i {
-  color: var(--plate-oxide);
-  font-size: 0.5rem;
+  color: var(--plate-oxide-text);
+  font-size: 0.689rem;
   font-style: normal;
 }
 
@@ -6539,10 +6391,11 @@ body:has(.drawer-lab) {
   width: 100%;
   /* 44px keeps the tap target comfortable on a phone. */
   min-height: 46px;
-  border: 1px solid var(--plate-line);
+  border: 0;
+  border-bottom: 1px solid var(--plate-ink);
   border-radius: 0;
-  padding: 10px 12px;
-  background: rgba(252, 249, 241, 0.9);
+  padding: 10px 2px;
+  background: transparent;
   color: var(--plate-ink);
   /* 16px minimum stops iOS Safari zooming in on focus. */
   font-size: max(16px, 0.88rem);
@@ -6552,13 +6405,13 @@ body:has(.drawer-lab) {
 }
 
 .arena-gate__field input::placeholder {
-  color: color-mix(in srgb, var(--plate-grey) 78%, transparent);
+  color: color-mix(in srgb, var(--plate-grey-text) 78%, transparent);
 }
 
 .arena-gate__field input:focus {
   border-color: var(--plate-oxide);
   outline: 0;
-  box-shadow: inset 0 -3px 0 var(--plate-oxide);
+  box-shadow: inset 0 -1px 0 var(--plate-oxide);
 }
 
 .arena-gate__field:focus-within > span {
@@ -6571,8 +6424,8 @@ body:has(.drawer-lab) {
   align-items: start;
   gap: 10px;
   cursor: pointer;
-  color: var(--plate-grey);
-  font-size: 0.66rem;
+  color: var(--plate-grey-text);
+  font-size: 0.711rem;
   line-height: 1.42;
 }
 
@@ -6629,9 +6482,9 @@ body:has(.drawer-lab) {
   margin: 0;
   border-left: 3px solid var(--plate-oxide);
   padding-left: 9px;
-  color: var(--plate-oxide);
+  color: var(--plate-oxide-text);
   font-family: var(--plate-mono);
-  font-size: 0.6rem;
+  font-size: 0.703rem;
   line-height: 1.4;
 }
 
@@ -6642,19 +6495,22 @@ body:has(.drawer-lab) {
   gap: 10px;
   min-height: 50px;
   margin-top: 2px;
-  border: 0;
+  border: 1px solid var(--plate-ink);
   border-radius: 0;
   padding: 0 16px;
-  background: var(--plate-ink);
+  background: var(--plate-oxide);
+  box-shadow: 4px 4px 0 var(--plate-machine);
   color: var(--plate-paper);
   cursor: pointer;
   font-family: var(--plate-mono);
   letter-spacing: 0.12em;
-  transition: background 180ms ease;
+  transition:
+    box-shadow 180ms ease,
+    transform 180ms ease;
 }
 
 .arena-gate__form button b {
-  font-size: 0.62rem;
+  font-size: 0.706rem;
   font-weight: 800;
 }
 
@@ -6665,15 +6521,21 @@ body:has(.drawer-lab) {
 }
 
 .arena-gate__form button:hover:not(:disabled) {
-  background: var(--plate-oxide);
+  box-shadow: 5px 5px 0 var(--plate-machine);
+  transform: translate3d(-1px, -1px, 0);
 }
 
 .arena-gate__form button:hover:not(:disabled) i {
   transform: translateX(5px);
 }
 
+.arena-gate__form button:active:not(:disabled) {
+  box-shadow: 1px 1px 0 var(--plate-machine);
+  transform: translate3d(3px, 3px, 0);
+}
+
 .arena-gate__form button:focus-visible {
-  outline: 2px solid var(--plate-oxide);
+  outline: 2px solid var(--plate-ink);
   outline-offset: 2px;
 }
 
@@ -8107,7 +7969,6 @@ body:has(.drawer-lab) {
   font-size: 0.62rem;
 }
 
-
 /*
   In the arena the masthead steps aside and the whole panel goes to the game.
   Nobody came here to read whose portfolio it is, and the name is already in the
@@ -8118,7 +7979,7 @@ body:has(.drawer-lab) {
   grid-template-rows: 0 minmax(0, 1fr) 38px;
 }
 
-.drawer-board__content[data-section="arena"] .prototype-masthead {
+.drawer-board__content[data-section="arena"] .salto {
   /* Collapsed in place rather than taken out of flow: absolute positioning
      drops it out of the grid and every row below shifts up one. */
   min-height: 0;
@@ -8677,7 +8538,7 @@ body:has(.drawer-lab) {
 
   .arena-gate__seal {
     grid-area: seal;
-    width: 54px;
+    min-width: 54px;
     height: 66px;
   }
 
@@ -8746,4 +8607,1120 @@ body:has(.drawer-lab) {
 
 .arena-stage__notice--fallback {
   color: var(--plate-oxide);
+}
+
+/* --- Legibility ---------------------------------------------------------- */
+
+/* The same three text tones, lifted where the surface underneath is ink. */
+.drawer-board__bar,
+.section-selector,
+.project-register button:hover,
+.project-register button[aria-current="true"],
+.project-drawer__cavity,
+.personal-archive__note,
+.arena-gate__bar,
+.arena-gate__plate {
+  --plate-oxide-text: var(--plate-oxide-bright);
+  --plate-machine-text: var(--plate-machine-bright);
+  --plate-grey-text: var(--plate-grey-bright);
+}
+
+.section-selector > p {
+  opacity: 1;
+}
+
+@media (max-width: 520px) {
+  .cavity-evidence-link {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .cavity-facts {
+    padding-right: 10px;
+  }
+
+  .language-switch button {
+    min-width: 38px;
+    min-height: 32px;
+  }
+}
+
+/* A phone has height to spare and no width: stack drawing over copy so both
+   use the full face instead of sharing it in two slivers. */
+@media (max-width: 520px) and (min-height: 761px) {
+  .project-drawer__face {
+    grid-template-columns: 78px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 0.85fr) minmax(0, 1fr);
+  }
+
+  .drawer-latch {
+    grid-row: 1 / 3;
+  }
+
+  .drawer-schematic {
+    grid-column: 2;
+    grid-row: 1;
+    border-right: 0;
+    border-bottom: 1px solid var(--plate-ink);
+  }
+
+  .drawer-project-copy {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .drawer-project-copy p {
+    font-size: 0.75rem;
+  }
+}
+
+.ataxx-play-card__front > span:first-child,
+.ataxx-play-card__front small {
+  color: var(--plate-machine-text);
+  font-size: 0.68rem;
+}
+
+.ataxx-play-card__front small {
+  color: var(--plate-grey-text);
+}
+
+.arena-gate__field > span,
+.personal-archive__cv-shortcut small {
+  font-size: 0.66rem;
+}
+
+.personal-archive__card-copy small {
+  letter-spacing: 0;
+  white-space: normal;
+}
+
+@media (max-width: 520px) {
+  /* Names wrap under their number rather than losing their ending. */
+  .project-register button {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    min-height: 54px;
+  }
+
+  .project-register button > span,
+  .project-register button strong {
+    grid-column: 1;
+    grid-row: auto;
+    align-self: start;
+  }
+
+  .project-register button strong {
+    font-size: 0.62rem;
+    letter-spacing: 0;
+    line-height: 1.15;
+    white-space: normal;
+  }
+
+  .project-register button i {
+    display: none;
+  }
+
+  .section-selector__options button strong {
+    letter-spacing: 0;
+  }
+
+  .drawer-project-copy > span {
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+  }
+
+  .personal-archive__caption span {
+    white-space: normal;
+  }
+}
+
+/* Display sizes already pass at 3:1, so they keep the original oxide. */
+.personal-archive__note-mark {
+  color: var(--plate-oxide);
+}
+
+.personal-archive__card-copy small {
+  font-size: 0.58rem;
+}
+
+@media (max-width: 520px) {
+  .personal-archive__cv-shortcut {
+    font-size: 0.62rem;
+  }
+
+  .personal-archive__footer span:nth-child(2) {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .section-selector__options button {
+    padding-inline: 5px;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 520px) and (min-height: 761px) {
+  .drawer-schematic {
+    min-height: 0;
+    overflow: hidden;
+    padding: 8px;
+  }
+
+  .drawer-schematic > svg {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .ataxx-play-card__front .ataxx-play-card__cta {
+    position: absolute;
+    top: calc(46% + 10px);
+    right: 14px;
+  }
+}
+
+@media (max-width: 520px) {
+  .personal-archive__caption p {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  .personal-archive__footer span {
+    white-space: nowrap;
+  }
+}
+
+/* On short phones the CV tab sits where this label would go. */
+@media (max-width: 520px) and (max-height: 650px) {
+  .personal-archive__registration span {
+    visibility: hidden;
+  }
+}
+
+/* Opening the drawer swaps the drawing for the evidence behind it. */
+.drawer-schematic__photo {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  background: var(--plate-ink);
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+
+.project-drawer.is-open .drawer-schematic__photo {
+  opacity: 1;
+}
+
+.drawer-schematic__photo img {
+  object-fit: cover;
+  object-position: left center;
+}
+
+.drawer-schematic__photo figcaption {
+  position: absolute;
+  inset: auto auto 0 0;
+  padding: 5px 8px;
+  background: var(--plate-ink);
+  color: var(--plate-paper);
+  font-family: var(--plate-mono);
+  font-size: 0.62rem;
+}
+
+@media (max-width: 520px) {
+  /* Only a sliver of the panel stays on screen once the drawer is open. */
+  .drawer-schematic__photo figcaption {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer-schematic__photo {
+    transition: none;
+  }
+}
+
+/* --- Project flip cards --------------------------------------------------- */
+
+.flip-card {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  perspective: 760px;
+  font-family: var(--plate-mono);
+}
+
+.flip-card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 560ms cubic-bezier(0.2, 0.78, 0.16, 1);
+}
+
+.flip-card[data-flipped="true"] .flip-card__inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card__face {
+  position: absolute;
+  inset: 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  backface-visibility: hidden;
+}
+
+.flip-card__front {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(14px, 1.7vw, 30px);
+  background: var(--plate-paper);
+  box-shadow: inset 0 0 0 1px var(--plate-ink);
+  color: var(--plate-ink);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 180ms ease;
+}
+
+.flip-card__front:hover {
+  background: var(--plate-paper-deep);
+}
+
+.flip-card__front:focus-visible {
+  outline: 2px solid var(--plate-machine);
+  outline-offset: -5px;
+}
+
+.flip-card__front > span:first-child,
+.flip-card__front > small {
+  color: var(--plate-machine-text);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.flip-card__front > small {
+  color: var(--plate-grey-text);
+}
+
+.flip-card__front > strong {
+  margin: 6px 0 12px;
+  font-size: clamp(1rem, 1.4vw, 1.3rem);
+  line-height: 1.45;
+}
+
+.flip-card__back {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 6px;
+  padding: 8px;
+  background: var(--plate-paper);
+  box-shadow: inset 0 0 0 1px var(--plate-ink);
+  color: var(--plate-ink);
+  transform: rotateY(180deg);
+}
+
+.flip-card__back > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.flip-card__back > header span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.flip-card__back button {
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.flip-card__back button:focus-visible,
+.live-caption button:focus-visible {
+  outline: 2px solid var(--plate-machine);
+  outline-offset: 1px;
+}
+
+.flip-card__back > header button {
+  width: 26px;
+  height: 24px;
+  margin: -4px -4px -4px 0;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+/* One button for every project, built like Ataxx's: oxide label, paper cell,
+   ink edge, hard violet offset. Only what lives in the cell is personal. */
+.flip-cta {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  min-height: 30px;
+  margin-top: 18px;
+  border: 1px solid var(--plate-ink);
+  background: var(--plate-paper);
+  box-shadow: 3px 3px 0 var(--plate-machine);
+  color: var(--plate-ink);
+  transition:
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.flip-cta b {
+  display: flex;
+  align-items: center;
+  padding: 7px 9px;
+  background: var(--plate-oxide);
+  color: var(--plate-paper);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.flip-cta__cell {
+  display: flex;
+  min-width: 30px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 7px;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.flip-card__front:is(:hover, :focus-visible) .flip-cta {
+  box-shadow: 4px 4px 0 var(--plate-machine);
+  transform: translate3d(-1px, -1px, 0);
+}
+
+.flip-card__front:is(:hover, :focus-visible) .flip-cta__cell {
+  background: var(--plate-ink);
+  color: var(--plate-paper);
+}
+
+.flip-card__front:active .flip-cta {
+  box-shadow: 1px 1px 0 var(--plate-machine);
+  transform: translate3d(2px, 2px, 0);
+}
+
+/* GeoGreen: the prototype's traffic light, filling up on hover. */
+.geo-lights {
+  gap: 3px;
+}
+
+.geo-lights i {
+  width: 6px;
+  height: 12px;
+  background: rgba(138, 130, 115, 0.45);
+  transition: background-color 160ms ease;
+}
+
+.geo-lights i:nth-child(1),
+.flip-card__front:is(:hover, :focus-visible) .geo-lights i:nth-child(1) {
+  background: var(--plate-signal-low);
+}
+
+.flip-card__front:is(:hover, :focus-visible) .geo-lights i:nth-child(2) {
+  background: var(--plate-signal-mid);
+  transition-delay: 130ms;
+}
+
+.flip-card__front:is(:hover, :focus-visible) .geo-lights i:nth-child(3) {
+  background: var(--plate-signal-high);
+  transition-delay: 260ms;
+}
+
+.flip-card__back .geo-shot {
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+  padding: 0;
+  background: var(--plate-ink);
+}
+
+.geo-shot video,
+.geo-shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.geo-shot__caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.geo-shot__caption i {
+  color: var(--plate-oxide-text);
+  font-style: normal;
+}
+
+/* Aula: a voice being picked up. */
+.aula-voice {
+  gap: 2px;
+}
+
+.aula-voice i {
+  width: 2px;
+  height: 14px;
+  background: currentColor;
+  transform: scaleY(0.35);
+}
+
+.aula-voice i:nth-child(2) {
+  transform: scaleY(0.9);
+}
+
+.aula-voice i:nth-child(3) {
+  transform: scaleY(0.6);
+}
+
+.flip-card__front:is(:hover, :focus-visible) .aula-voice i {
+  animation: aula-voice 520ms ease-in-out infinite alternate;
+}
+
+.flip-card__front:is(:hover, :focus-visible) .aula-voice i:nth-child(even) {
+  animation-delay: -260ms;
+}
+
+@keyframes aula-voice {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.aula-live {
+  width: 7px;
+  height: 7px;
+  background: var(--plate-grey);
+}
+
+.aula-live[data-on="true"] {
+  background: var(--plate-oxide);
+}
+
+.aula-pairing {
+  display: grid;
+  min-height: 0;
+  place-items: center;
+}
+
+.aula-pairing p {
+  max-width: 24ch;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.aula-pairing > button {
+  padding: 9px 11px;
+  background: var(--plate-ink);
+  color: var(--plate-paper);
+  font-size: 0.64rem;
+  font-weight: 700;
+}
+
+.aula-qr {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.flip-card__back > output {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.live-caption {
+  position: fixed;
+  z-index: 400;
+  bottom: clamp(20px, 6vh, 56px);
+  left: 50%;
+  display: flex;
+  width: max-content;
+  max-width: min(92vw, 940px);
+  align-items: center;
+  gap: 16px;
+  padding: 14px 14px 14px 24px;
+  background: var(--plate-ink);
+  color: var(--plate-paper);
+  font-family: var(--plate-sans);
+  transform: translateX(-50%);
+}
+
+.live-caption p {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.3vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.live-caption p[data-idle="true"] {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.live-caption button {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 1.3rem;
+}
+
+/* nem: a prompt waiting for input. */
+.nem-caret {
+  gap: 3px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.nem-caret i {
+  width: 6px;
+  height: 12px;
+  background: var(--plate-machine);
+  animation: nem-caret 1.1s steps(1) infinite;
+}
+
+@keyframes nem-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.flip-card[data-project="nem"] .flip-card__back {
+  --plate-oxide-text: var(--plate-oxide-bright);
+  --plate-machine-text: var(--plate-machine-bright);
+  --plate-grey-text: var(--plate-grey-bright);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  background: var(--plate-ink);
+  color: var(--plate-paper);
+}
+
+.nem-log {
+  overflow-y: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  font-size: 0.68rem;
+  line-height: 1.4;
+  list-style: none;
+}
+
+.nem-log--empty {
+  align-self: center;
+}
+
+.nem-log li + li {
+  margin-top: 8px;
+}
+
+.nem-log span {
+  color: var(--plate-grey-text);
+  font-size: 0.62rem;
+}
+
+.nem-log b {
+  color: var(--plate-machine-text);
+}
+
+.nem-log p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.nem-prompt {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid var(--plate-grey);
+  padding-bottom: 1px;
+  color: var(--plate-oxide-text);
+  font-size: 0.7rem;
+}
+
+.nem-prompt input {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--plate-paper);
+  font: inherit;
+}
+
+.nem-prompt input::placeholder {
+  color: var(--plate-grey-text);
+}
+
+.nem-prompt:focus-within {
+  border-bottom: 2px solid var(--plate-paper);
+  padding-bottom: 0;
+}
+
+.nem-note {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  color: var(--plate-grey-text);
+  font-size: 0.56rem;
+}
+
+.nem-note button {
+  padding: 0;
+  font-size: inherit;
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .flip-card {
+    position: absolute;
+    z-index: 8;
+    inset: 0 0 0 78px;
+    pointer-events: none;
+  }
+
+  .flip-card__inner {
+    pointer-events: auto;
+  }
+
+  .flip-card__front,
+  .flip-card__front:hover {
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 12px;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .flip-card__front > span:first-child,
+  .flip-card__front > strong,
+  .flip-card__front > small {
+    display: none;
+  }
+
+  .flip-cta {
+    margin: 0 3px 3px 0;
+  }
+
+  .nem-prompt input {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 520px) and (min-height: 761px) {
+  .flip-cta {
+    position: absolute;
+    top: calc(46% - 44px);
+    right: 10px;
+  }
+}
+
+/* Same corner as the other projects; at the top it covered the category. */
+@media (max-width: 520px) and (max-height: 760px) {
+  .ataxx-play-card__front {
+    justify-content: flex-end;
+    padding: 12px 15px 15px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card__inner {
+    transition: none;
+  }
+
+  .nem-caret i,
+  .flip-card__front .aula-voice i {
+    animation: none !important;
+  }
+}
+
+/* On phones the button gets its own strip under the copy, in every project. */
+@media (max-width: 520px) and (min-height: 651px) {
+  .drawer-project-copy {
+    padding-bottom: 50px;
+  }
+}
+
+@media (max-width: 520px) and (max-height: 760px) {
+  .project-drawer .drawer-project-copy {
+    padding-bottom: 50px;
+  }
+}
+
+@media (max-width: 520px) and (min-height: 761px) {
+  .project-drawer__face {
+    grid-template-rows: minmax(0, 0.56fr) minmax(0, 1fr);
+  }
+
+  .flip-cta,
+  .ataxx-play-card__front .ataxx-play-card__cta {
+    position: absolute;
+    top: auto;
+    right: 14px;
+    bottom: 12px;
+    margin: 0;
+  }
+}
+
+/* Aula, reverse side: the code is printed straight on the coloured card,
+   violet while it waits, orange once a phone is on air. The modules stay darker
+   than the card because some phone cameras cannot read an inverted code. */
+.flip-card[data-project="aula"] .flip-card__back {
+  background: var(--plate-machine-bright);
+  color: var(--plate-ink);
+  transition: background-color 420ms ease;
+}
+
+.flip-card[data-project="aula"] .flip-card__back:has([data-live="true"]) {
+  background: var(--plate-oxide-bright);
+}
+
+.flip-card[data-project="aula"] .flip-card__back button:focus-visible {
+  outline-color: var(--plate-ink);
+}
+
+.flip-card__back .aula-live {
+  background: rgba(15, 15, 16, 0.35);
+}
+
+.flip-card__back .aula-live[data-on="true"] {
+  background: var(--plate-ink);
+}
+
+.aula-pairing {
+  container-type: size;
+}
+
+.aula-qr {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+}
+
+.aula-qr__ink,
+.aula-qr__eye {
+  fill: var(--plate-ink);
+}
+
+.aula-qr__voice rect {
+  fill: var(--plate-paper);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aula-voice 620ms ease-in-out infinite alternate;
+}
+
+.aula-qr__voice rect:nth-child(even) {
+  animation-delay: -310ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aula-qr__voice rect {
+    animation: none;
+  }
+}
+
+/* The gate has to show its whole button on the shortest phones. */
+@media (max-width: 520px) and (max-height: 700px) {
+  .arena-gate__form {
+    gap: 8px;
+    padding-block: 12px 16px;
+  }
+
+  .arena-gate__field {
+    gap: 0;
+  }
+
+  .arena-gate__field input {
+    min-height: 44px;
+    padding-block: 6px;
+  }
+
+  .arena-gate__form button {
+    min-height: 46px;
+  }
+}
+
+/* The CV form presses like every other button. */
+.cv-access-panel__submit,
+.cv-access-panel__ready > button {
+  border-color: var(--plate-ink);
+  box-shadow: 4px 4px 0 var(--plate-machine);
+  transition:
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.cv-access-panel__submit:hover:not(:disabled),
+.cv-access-panel__ready > button:hover {
+  box-shadow: 5px 5px 0 var(--plate-machine);
+  transform: translate3d(-1px, -1px, 0);
+}
+
+.cv-access-panel__submit:active:not(:disabled),
+.cv-access-panel__ready > button:active {
+  box-shadow: 1px 1px 0 var(--plate-machine);
+  transform: translate3d(3px, 3px, 0);
+}
+
+@media (max-width: 900px) {
+  .cv-access-panel__form input:not([type="checkbox"]) {
+    font-size: 16px;
+  }
+}
+
+/* --- Salto de Riñinahue, the header ----------------------------------------------- */
+
+.salto {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--plate-ink);
+  background: var(--plate-paper);
+  color: var(--plate-ink);
+  container-type: size;
+}
+
+.salto__plate {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1200 / 170;
+}
+
+/* The plate appears from left to right: a sheet of paper slides off it. */
+.salto__plate::after {
+  position: absolute;
+  inset: -1px;
+  background: var(--plate-paper);
+  content: "";
+  transform: translateX(101%);
+  animation: salto-cut 1700ms cubic-bezier(0.45, 0.05, 0.2, 1) backwards;
+  will-change: transform;
+}
+
+.salto__plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.salto__plate svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--plate-ink);
+  stroke-linecap: round;
+}
+
+.salto__plate:has(.salto__still[data-ready]) .salto__engraving {
+  visibility: hidden;
+}
+
+.salto__still,
+.salto__water {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.salto__home text {
+  fill: var(--plate-ink);
+  font: 700 10px var(--plate-mono);
+  letter-spacing: 0.08em;
+  paint-order: stroke;
+  stroke: var(--plate-paper);
+  stroke-linejoin: round;
+  stroke-width: 9px;
+}
+
+/* The name stands in the open sky, downstream of the gorge. */
+.salto__title {
+  position: absolute;
+  right: 0;
+  bottom: calc(100cqw * 58 / 1200);
+  left: 71.5%;
+  display: flex;
+  height: min(calc(100cqh - 100cqw * 58 / 1200), 15cqw);
+  flex-direction: column;
+  justify-content: center;
+}
+
+.salto__title h1 {
+  margin: 0;
+  font-family: var(--plate-sans);
+  font-size: 3.55cqw;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.salto__title p {
+  margin: 7px 0 0;
+  font-size: clamp(0.82rem, 1.15cqw, 1.2rem);
+  line-height: 1.3;
+}
+
+.salto__title small {
+  margin-top: 5px;
+  font: 700 clamp(0.63rem, 0.82cqw, 0.8rem) var(--plate-mono);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.salto__title small span {
+  margin-left: 0.7em;
+  color: var(--plate-oxide-text);
+}
+
+@keyframes salto-cut {
+  from {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 1180px) {
+  .salto__home text {
+    font-size: 13px;
+  }
+}
+
+/* Upright pages: the name on top, the falls below, closer on a phone. */
+@media (max-width: 900px) {
+  .salto__title {
+    top: 14px;
+    right: auto;
+    bottom: auto;
+    left: 20px;
+    height: auto;
+  }
+
+  .salto__title h1 {
+    font-size: clamp(1.7rem, 10cqw, 3.4rem);
+  }
+
+  .salto__title p {
+    margin-top: 5px;
+    font-size: 0.9rem;
+  }
+
+  .salto__home text {
+    font-size: 16px;
+  }
+
+  .salto__home tspan {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .salto__plate {
+    width: min(225cqw, calc((100cqh - 106px) * 1200 / 170));
+    transform: translateX(-7.5%);
+  }
+
+  .registration-mark--nw,
+  .registration-mark--ne {
+    display: none;
+  }
+
+  .salto__home text {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 520px) and (max-height: 700px) {
+  .salto__plate {
+    width: min(225cqw, calc((100cqh - 56px) * 1200 / 170));
+  }
+
+  .salto__title {
+    top: 9px;
+    left: 16px;
+  }
+
+  .salto__title h1 {
+    font-size: 1.7rem;
+  }
+
+  .salto__title p {
+    margin-top: 2px;
+    font-size: 0.8rem;
+  }
+
+  .salto__title small {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .salto__plate::after,
+  .salto,
+  .salto * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Very short windows: the water sinks below the edge, the name keeps the sky. */
+@media (max-height: 560px) and (min-width: 521px) {
+  .salto__plate {
+    bottom: calc(100cqw * -28 / 1200);
+  }
+
+  .salto__home,
+  .salto__title small {
+    display: none;
+  }
+
+  .salto__title {
+    top: 8px;
+    bottom: auto;
+    left: 72%;
+    height: auto;
+  }
+
+  .salto__title h1 {
+    font-size: 3.2cqw;
+  }
+
+  .salto__title p {
+    margin-top: 2px;
+    font-size: 0.75rem;
+  }
+
+  .registration-mark--nw,
+  .registration-mark--ne {
+    display: none;
+  }
 }

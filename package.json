@@ -20,6 +20,7 @@
     "mermaid": "^11.14.0",
     "next": "latest",
     "next-mdx-remote": "^6.0.0",
+    "qrcode-generator": "^2.0.4",
     "react": "latest",
     "react-dom": "latest",
     "reading-time": "^1.5.0",

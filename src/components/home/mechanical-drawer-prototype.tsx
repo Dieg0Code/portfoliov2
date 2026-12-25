@@ -9,13 +9,18 @@ import {
   type PointerEvent
 } from "react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { flushSync } from "react-dom";
 
 import { AtaxxPlayCard } from "@/components/home/ataxx-play-card";
 import { AtaxxStrategyDiagram } from "@/components/home/ataxx-strategy-diagram";
+import { AulaCaptionCard } from "@/components/home/aula-caption-card";
 import { AulaSubtitlesDiagram } from "@/components/home/aula-subtitles-diagram";
+import { GeoGreenPhotoCard } from "@/components/home/geogreen-photo-card";
 import { GeoGreenTelemetryDiagram } from "@/components/home/geogreen-telemetry-diagram";
+import { NemMemoryCard } from "@/components/home/nem-memory-card";
 import { NemMemoryDiagram } from "@/components/home/nem-memory-diagram";
+import { SaltoMasthead } from "@/components/home/salto-masthead";
 import { PersonalArchive } from "@/components/home/personal-archive";
 
 /* ssr:false because the arena is client-only anyway: it reads the session
@@ -36,13 +41,24 @@ const AtaxxArena = dynamic(
 const MAX_SHIFT_PERCENT = 42;
 const SNAP_THRESHOLD = 0.46;
 
+/* Osorno moves between UTC−4 and UTC−3, so the offset is read, not written. */
+const osornoOffset = () => {
+  const offset = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Santiago",
+    timeZoneName: "longOffset"
+  })
+    .formatToParts(new Date())
+    .find((part) => part.type === "timeZoneName")?.value;
+  return (offset ?? "GMT-04:00").replace("GMT", "UTC").replace("-", "−");
+};
+
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
 type Locale = "es" | "en";
 type SectionId = "projects" | "profile" | "arena";
 type ProjectId = "geogreen" | "nem" | "ataxx" | "aula";
 
-const PROJECT_ORDER: ProjectId[] = ["geogreen", "nem", "ataxx", "aula"];
+const PROJECT_ORDER: ProjectId[] = ["ataxx", "aula", "geogreen", "nem"];
 const SECTION_ORDER: SectionId[] = ["projects", "profile", "arena"];
 
 const COPY = {
@@ -58,21 +74,19 @@ const COPY = {
     profileNav: "PERFIL",
     arenaNav: "ARENA",
     languageLabel: "Cambiar idioma",
-    kicker: "DIEGO OBANDO",
-    headline: "PROGRAMADOR Y DOCENTE",
+    kicker: "Diego Obando",
+    headline: "Programador y docente",
     role: "PYTHON. GO. TYPESCRIPT.",
-    trajectory: "TRAYECTORIA",
     years: "2018—HOY",
-    region: "SUR DE CHILE",
     projectWord: "PROYECTO",
     projectHeading: "ARCHIVO DE PROYECTOS",
     projectNavigationLabel: "Seleccionar proyecto",
     projectNavigationHint: "DOSSIER DISPONIBLE",
     projectRecords: [
-      ["geogreen", "01", "GEOGREEN", "IOT / STEM", true],
-      ["nem", "02", "NEM", "MEMORIA / AGENTES", true],
-      ["ataxx", "03", "ATAXX ZERO", "ML / SELF-PLAY", true],
-      ["aula", "04", "AULA SUBTITULADA", "ACCESIBILIDAD", true]
+      ["ataxx", "01", "ATAXX ZERO", "ML / SELF-PLAY", true],
+      ["aula", "02", "AULA SUBTITULADA", "ACCESIBILIDAD", true],
+      ["geogreen", "03", "GEOGREEN", "IOT / STEM", true],
+      ["nem", "04", "NEM", "MEMORIA / AGENTES", true]
     ],
     position: "POSICIÓN",
     states: {
@@ -105,14 +119,17 @@ const COPY = {
     diagramVersions: "VERSIONES",
     geoFacts: [
       ["ALCANCE", "60 ESTUDIANTES · 3 DISCIPLINAS"],
-      ["SISTEMA", "SENSAR · ENVIAR · VISUALIZAR"],
+      ["PROGRAMA", "4 TALLERES · 4 MENTORÍAS"],
       ["HARDWARE", "UNO R4 WIFI · ULTRASONIDO"],
       ["INTERFAZ", "PWA · MAPA DE OSORNO"]
     ],
     geoCategory: "SISTEMA CÍVICO / IOT",
     geoDescription:
-      "Programa STEM y sistema de monitoreo que conecta sensores, firmware y visualización georreferenciada para transformar el reciclaje en una experiencia medible.",
-    geoPublic: "EN DESARROLLO",
+      "Programa STEM realizado con un liceo de Osorno. Su caso guía fue un sistema propio que mide el llenado de contenedores de reciclaje y lo muestra en un mapa de la ciudad.",
+    geoPublic: "FINALIZADO / 2026",
+    geoPhotoAlt:
+      "Diego presenta GeoGreen Escolar 2026 junto a la pantalla, en la ceremonia de cierre en AIEP Osorno.",
+    geoPhotoCaption: "CEREMONIA DE CIERRE · 09.12.2026",
     geoStack: "ARDUINO / REACT / IOT",
     geoDiagramTitle: "Cadena de telemetría GeoGreen",
     geoDiagramDescription:
@@ -196,21 +213,19 @@ const COPY = {
     profileNav: "PROFILE",
     arenaNav: "ARENA",
     languageLabel: "Change language",
-    kicker: "DIEGO OBANDO",
-    headline: "PROGRAMMER AND TEACHER",
+    kicker: "Diego Obando",
+    headline: "Programmer and teacher",
     role: "PYTHON. GO. TYPESCRIPT.",
-    trajectory: "TRAJECTORY",
     years: "2018—NOW",
-    region: "SOUTHERN CHILE",
     projectWord: "PROJECT",
     projectHeading: "PROJECT ARCHIVE",
     projectNavigationLabel: "Select project",
     projectNavigationHint: "DOSSIER AVAILABLE",
     projectRecords: [
-      ["geogreen", "01", "GEOGREEN", "IOT / STEM", true],
-      ["nem", "02", "NEM", "MEMORY / AGENTS", true],
-      ["ataxx", "03", "ATAXX ZERO", "ML / SELF-PLAY", true],
-      ["aula", "04", "SUBTITLED CLASSROOM", "ACCESSIBILITY", true]
+      ["ataxx", "01", "ATAXX ZERO", "ML / SELF-PLAY", true],
+      ["aula", "02", "SUBTITLED CLASSROOM", "ACCESSIBILITY", true],
+      ["geogreen", "03", "GEOGREEN", "IOT / STEM", true],
+      ["nem", "04", "NEM", "MEMORY / AGENTS", true]
     ],
     position: "POSITION",
     states: {
@@ -243,14 +258,17 @@ const COPY = {
     diagramVersions: "VERSIONS",
     geoFacts: [
       ["REACH", "60 STUDENTS · 3 DISCIPLINES"],
-      ["SYSTEM", "SENSE · SEND · VISUALIZE"],
+      ["PROGRAM", "4 WORKSHOPS · 4 MENTORING SESSIONS"],
       ["HARDWARE", "UNO R4 WIFI · ULTRASONIC"],
       ["INTERFACE", "PWA · OSORNO MAP"]
     ],
     geoCategory: "CIVIC SYSTEM / IOT",
     geoDescription:
-      "A STEM program and monitoring system connecting sensors, firmware and georeferenced visualization to make recycling measurable.",
-    geoPublic: "IN DEVELOPMENT",
+      "A STEM program run with a high school in Osorno. Its guiding case was a purpose-built system that measures how full recycling bins are and shows it on a city map.",
+    geoPublic: "COMPLETED / 2026",
+    geoPhotoAlt:
+      "Diego presents GeoGreen Escolar 2026 beside the screen at the closing ceremony at AIEP Osorno.",
+    geoPhotoCaption: "CLOSING CEREMONY · 2026.12.09",
     geoStack: "ARDUINO / REACT / IOT",
     geoDiagramTitle: "GeoGreen telemetry chain",
     geoDiagramDescription:
@@ -349,9 +367,9 @@ export function MechanicalDrawerPrototype() {
   const [isDragging, setIsDragging] = useState(false);
   const [locale, setLocale] = useState<Locale>("es");
   const [activeSection, setActiveSection] = useState<SectionId>("projects");
-  const [activeProject, setActiveProject] = useState<ProjectId>("geogreen");
+  const [activeProject, setActiveProject] = useState<ProjectId>("ataxx");
   const projectTransitionRef = useRef<ViewTransition | null>(null);
-  const [isAtaxxCardFlipped, setIsAtaxxCardFlipped] = useState(false);
+  const [isCardFlipped, setIsCardFlipped] = useState(false);
 
   /*
     The arena is the heaviest thing on this page — the component, the board
@@ -380,7 +398,7 @@ export function MechanicalDrawerPrototype() {
   const project =
     activeProject === "geogreen"
       ? {
-          index: "01",
+          index: "03",
           title: "GEOGREEN",
           category: t.geoCategory,
           description: t.geoDescription,
@@ -391,7 +409,7 @@ export function MechanicalDrawerPrototype() {
         }
       : activeProject === "nem"
         ? {
-          index: "02",
+          index: "04",
           title: "NEM",
           category: t.category,
           description: t.description,
@@ -402,7 +420,7 @@ export function MechanicalDrawerPrototype() {
         }
         : activeProject === "ataxx"
           ? {
-            index: "03",
+            index: "01",
             title: "ATAXX ZERO",
             category: t.ataxxCategory,
             description: t.ataxxDescription,
@@ -412,7 +430,7 @@ export function MechanicalDrawerPrototype() {
             href: "https://github.com/Dieg0Code/ataxx-zero-ai"
           }
           : {
-              index: "04",
+              index: "02",
               title: t.aulaTitle,
               category: t.aulaCategory,
               description: t.aulaDescription,
@@ -427,26 +445,26 @@ export function MechanicalDrawerPrototype() {
       const hash = window.location.hash.toLowerCase();
       if (hash === "#profile") {
         setActiveSection("profile");
-        setIsAtaxxCardFlipped(false);
+        setIsCardFlipped(false);
         return;
       }
 
       if (hash === "#arena") {
         setActiveSection("arena");
-        setIsAtaxxCardFlipped(false);
+        setIsCardFlipped(false);
         return;
       }
 
       setActiveSection("projects");
-      setIsAtaxxCardFlipped(false);
+      setIsCardFlipped(false);
       setActiveProject(
-        hash.includes("/ataxx")
-          ? "ataxx"
+        hash.includes("/geogreen")
+          ? "geogreen"
           : hash.includes("/aula")
             ? "aula"
           : hash.includes("/nem")
             ? "nem"
-            : "geogreen"
+            : "ataxx"
       );
     };
 
@@ -465,7 +483,7 @@ export function MechanicalDrawerPrototype() {
     if (section === activeSection) return;
 
     setActiveSection(section);
-    if (section !== "projects") setIsAtaxxCardFlipped(false);
+    if (section !== "projects") setIsCardFlipped(false);
     window.history.pushState(
       null,
       "",
@@ -539,7 +557,7 @@ export function MechanicalDrawerPrototype() {
 
     const updateProject = () => {
       settle(false);
-      setIsAtaxxCardFlipped(false);
+      setIsCardFlipped(false);
       setActiveProject(nextProject);
     };
     projectTransitionRef.current?.skipTransition();
@@ -681,7 +699,7 @@ export function MechanicalDrawerPrototype() {
           <span>{t.portfolio}</span>
           <span className="drawer-board__bar-spacer" />
           <span>{t.location}</span>
-          <span>UTC−04:00</span>
+          <span suppressHydrationWarning>{osornoOffset()}</span>
           <span className="drawer-board__signal">
             <i aria-hidden="true" />
             {t.active}
@@ -739,19 +757,13 @@ export function MechanicalDrawerPrototype() {
           </nav>
 
           <div className="drawer-board__content" data-section={activeSection}>
-            <header className="prototype-masthead">
-              <div>
-                <p className="prototype-kicker">{t.kicker}</p>
-                <h1 id="prototype-title">{t.headline}</h1>
-                <p className="prototype-role">{t.role}</p>
-              </div>
-
-              <div className="prototype-issue">
-                <span>{t.trajectory}</span>
-                <strong>{t.years}</strong>
-                <small>{t.region}</small>
-              </div>
-            </header>
+            <SaltoMasthead
+              locale={locale}
+              name={t.kicker}
+              role={t.headline}
+              tools={t.role}
+              since={t.years}
+            />
 
             <div className="section-stage" data-section={activeSection}>
             <section
@@ -889,15 +901,29 @@ export function MechanicalDrawerPrototype() {
 
                   <div className="drawer-schematic">
                     {activeProject === "geogreen" ? (
-                      <GeoGreenTelemetryDiagram
-                        title={t.geoDiagramTitle}
-                        description={t.geoDiagramDescription}
-                        senseLabel={t.geoDiagramSense}
-                        sendLabel={t.geoDiagramSend}
-                        viewLabel={t.geoDiagramView}
-                        levelLabel={t.geoDiagramLevel}
-                        alertLabel={t.geoDiagramAlert}
-                      />
+                      <>
+                        <GeoGreenTelemetryDiagram
+                          title={t.geoDiagramTitle}
+                          description={t.geoDiagramDescription}
+                          senseLabel={t.geoDiagramSense}
+                          sendLabel={t.geoDiagramSend}
+                          viewLabel={t.geoDiagramView}
+                          levelLabel={t.geoDiagramLevel}
+                          alertLabel={t.geoDiagramAlert}
+                        />
+                        <figure
+                          className="drawer-schematic__photo"
+                          aria-hidden={!isOpen}
+                        >
+                          <Image
+                            src="/projects/geogreen-ceremonia-2026.webp"
+                            alt={t.geoPhotoAlt}
+                            fill
+                            sizes="(max-width: 900px) 80vw, 30vw"
+                          />
+                          <figcaption>{t.geoPhotoCaption}</figcaption>
+                        </figure>
+                      </>
                     ) : activeProject === "nem" ? (
                       <NemMemoryDiagram
                         title={t.diagramTitle}
@@ -937,8 +963,8 @@ export function MechanicalDrawerPrototype() {
 
                   {activeProject === "ataxx" ? (
                     <AtaxxPlayCard
-                      flipped={isAtaxxCardFlipped}
-                      onFlippedChange={setIsAtaxxCardFlipped}
+                      flipped={isCardFlipped}
+                      onFlippedChange={setIsCardFlipped}
                       releaseLabel={t.release}
                       status={project.status}
                       stack={project.stack}
@@ -959,12 +985,33 @@ export function MechanicalDrawerPrototype() {
                       newGameLabel={t.ataxxNewGameLabel}
                       backLabel={t.ataxxBackLabel}
                     />
+                  ) : activeProject === "geogreen" ? (
+                    <GeoGreenPhotoCard
+                      locale={locale}
+                      flipped={isCardFlipped}
+                      onFlippedChange={setIsCardFlipped}
+                      releaseLabel={t.release}
+                      status={project.status}
+                      stack={project.stack}
+                    />
+                  ) : activeProject === "aula" ? (
+                    <AulaCaptionCard
+                      locale={locale}
+                      flipped={isCardFlipped}
+                      onFlippedChange={setIsCardFlipped}
+                      releaseLabel={t.release}
+                      status={project.status}
+                      stack={project.stack}
+                    />
                   ) : (
-                    <div className="drawer-project-meta">
-                      <span>{t.release}</span>
-                      <strong>{project.status}</strong>
-                      <small>{project.stack}</small>
-                    </div>
+<NemMemoryCard
+                      locale={locale}
+                      flipped={isCardFlipped}
+                      onFlippedChange={setIsCardFlipped}
+                      releaseLabel={t.release}
+                      status={project.status}
+                      stack={project.stack}
+                    />
                   )}
                 </div>
               </div>
