@@ -63,8 +63,10 @@ to play.** Do not reintroduce a gate.
 - On a phone the chart gives way to a strip of figures (22 points are too small to
   tap) and the board takes the height that is left: in-app browsers are short, and
   the panel must not scroll.
-- Without an account, finished games stay in `localStorage`
-  (`src/lib/ataxx/guest-games.ts`) and are handed over if the player signs.
+- Every finished game is stored, with or without an account. A guest's row has
+  `player_id` null and nothing that identifies them; the standings skip it. The
+  browser keeps a copy (`src/lib/ataxx/guest-games.ts`), and signing the board
+  claims those rows by their random id instead of duplicating them.
 
 - `src/lib/ataxx/board.ts` is a faithful TS mirror of `nemesis_runtime/board.py`
   (itself a mirror of the training env). It must stay byte-identical in behaviour:

@@ -176,19 +176,17 @@ const FAN_POSITIONS: ArchiveCardStyle[] = [
 const COPY = {
   es: {
     label: "ARCHIVO / 02",
-    heading: "ARCHIVO PERSONAL / SIN ORDEN PARTICULAR.",
-    register: "PIEZA",
-    intro:
-      "Código a deshora, pixel art cuadro por cuadro, clases, lugares del sur y suficiente evidencia de que no soy IA.",
-    instruction: "ELIGE UNA PIEZA / USA LAS FLECHAS",
+    heading: "ARCHIVO PERSONAL",
+    previous: "Pieza anterior",
+    next: "Pieza siguiente",
+    openCv: "Abrir acceso al CV",
     graphLabel: "RED ANÓNIMA / RASTROS COMPARTIDOS",
     navLabel: "Explorar el archivo personal",
     correspondenceLabel: "CORRESPONDENCIA / 01",
     correspondenceHint: "DOBLE FONDO",
     correspondenceTitle: "GEOGREEN",
     correspondenceCategory: "ARDUINO → SISTEMA CÍVICO",
-    correspondenceSummary:
-      "Aprender electrónica cambió la escala del problema: de código en una pantalla a sensores, datos y una herramienta construida con estudiantes.",
+    correspondenceSummary: "Del código en pantalla a los sensores, con estudiantes.",
     correspondenceStack: "UNO R4 WIFI · SENSORES · PWA",
     correspondenceAction: "ABRIR GEOGREEN",
     correspondenceAria:
@@ -202,103 +200,96 @@ const COPY = {
     geoDiagramLevel: "NIVEL",
     geoDiagramAlert: "ALERTA",
     footerPlace: "OSORNO · RIÑINAHUE",
-    footerMaterial: "FOTOS · LOOPS · RASTROS",
+    footerMaterial: "SIN ORDEN PARTICULAR",
     footerRange: "ARCHIVO 2018—2026",
     artifacts: {
       pirates: {
         title: "PIRATAS",
         meta: "PIXEL ART · 77 CUADROS",
-        caption: "77 cuadros para que un ovni se lleve a un tripulante.",
+        caption: "Un ovni se lleva a un tripulante.",
         alt: "Barco pirata de noche; un ovni desciende y abduce a un tripulante."
       },
       "pixel-dojo": {
         title: "PIXEL DOJO",
         meta: "4 LOOPS · CUADRO A CUADRO",
-        caption:
-          "Saltos, vecinos, árboles y una interfaz Java: pequeños sistemas dibujados a mano.",
+        caption: "Saltos, vecinos, árboles y Java, dibujados a mano.",
         alt: "Secuencia de cuatro animaciones pixel art creadas por Diego."
       },
       "pixel-room": {
         title: "NOCHE",
         meta: "PIXEL ART · LOOP",
-        caption: "Modo código, pero en 16 bits.",
+        caption: "Modo código, en 16 bits.",
         alt: "Habitación nocturna en pixel art con computador, ventana, gato y servidores."
       },
       "social-graph": {
         title: "GRAFO VIVO",
         meta: "IG · RED ANÓNIMA",
-        caption:
-          "Convertí mis propias señales de Instagram en un mapa que se puede recorrer.",
+        caption: "Mi Instagram, convertido en mapa.",
         alt: "Visualización anónima de un grafo social construido desde Instagram."
       },
       rininahue: {
         title: "RIÑINAHUE",
         meta: "SUR · INVIERNO",
-        caption: "Otoño, nieve, salto y playa. Las cuatro estaciones del sur.",
+        caption: "De aquí soy.",
         alt: "Montañas nevadas entre árboles en Riñinahue, sur de Chile."
       },
       waterfall: {
         title: "SALTO",
         meta: "RIÑINAHUE · VIDEO",
-        caption:
-          "Agua, bosque y una caída escondida a pocos kilómetros de casa.",
+        caption: "Escondido a pocos kilómetros de casa.",
         alt: "Video vertical de una cascada entre el bosque de Riñinahue."
       },
       portrait: {
         title: "PRUEBA DE VIDA",
         meta: "AUTORRETRATO · 2024",
-        caption:
-          "Subida a Instagram antes de que demostrar que uno no es IA fuera estrictamente necesario.",
+        caption: "De antes de tener que demostrar que uno no es IA.",
         alt: "Retrato frontal de Diego mirando a cámara."
       },
       selfie: {
         title: "CAPUCHA",
         meta: "ARCHIVO · 2023",
-        caption: "Una cara menos formal para equilibrar tanto código.",
+        caption: "Una cara menos formal.",
         alt: "Diego con capucha al aire libre mirando a cámara."
       },
       "selfie-blue": {
         title: "LUZ AZUL",
         meta: "ARCHIVO · 2023",
-        caption: "Frío, carretera y esa luz azul que aparece antes de la nieve.",
+        caption: "La luz que aparece antes de la nieve.",
         alt: "Autorretrato de Diego con gorro y capucha bajo una luz azul."
       },
       terno: {
         title: "TERNO",
         meta: "REGISTRO · 01 VEZ / AÑO",
-        caption: "El terno sale una vez al año. Quedó registrado.",
+        caption: "Sale una vez al año. Quedó registrado.",
         alt: "Diego tomándose una fotografía frente a un espejo, vestido con terno."
       },
       arduino: {
         title: "ARDUINO",
         meta: "UNO R4 WIFI · HARDWARE",
-        caption: "El error deja de ser abstracto: no prende, no lee o hace cualquier cosa.",
+        caption: "Aquí el error se nota: no prende.",
         alt: "Primer plano de una placa Arduino UNO R4 WiFi sostenida entre dos manos."
       },
       cv: {
         title: "EXPEDIENTE",
         meta: "CV · VISTA PREVIA",
-        caption:
-          "Experiencia, formación y tecnologías. Presiona otra vez para abrir el acceso.",
+        caption: "Experiencia, formación y tecnologías.",
         alt: "Expediente profesional descargable de Diego Obando."
       }
     }
   },
   en: {
     label: "ARCHIVE / 02",
-    heading: "PERSONAL ARCHIVE / IN NO PARTICULAR ORDER.",
-    register: "PIECE",
-    intro:
-      "Late-night code, frame-by-frame pixel art, classes, places from the south, and enough evidence to prove I am not AI.",
-    instruction: "CHOOSE A PIECE / USE THE ARROW KEYS",
+    heading: "PERSONAL ARCHIVE",
+    previous: "Previous piece",
+    next: "Next piece",
+    openCv: "Open CV access",
     graphLabel: "ANONYMOUS NETWORK / SHARED TRACES",
     navLabel: "Explore the personal archive",
     correspondenceLabel: "CORRESPONDENCE / 01",
     correspondenceHint: "DOUBLE LIFT",
     correspondenceTitle: "GEOGREEN",
     correspondenceCategory: "ARDUINO → CIVIC SYSTEM",
-    correspondenceSummary:
-      "Learning electronics changed the scale of the problem: from code on a screen to sensors, data, and a tool built with students.",
+    correspondenceSummary: "From code on a screen to sensors, with students.",
     correspondenceStack: "UNO R4 WIFI · SENSORS · PWA",
     correspondenceAction: "OPEN GEOGREEN",
     correspondenceAria:
@@ -312,84 +303,79 @@ const COPY = {
     geoDiagramLevel: "LEVEL",
     geoDiagramAlert: "ALERT",
     footerPlace: "OSORNO · RIÑINAHUE",
-    footerMaterial: "PHOTOS · LOOPS · TRACES",
+    footerMaterial: "IN NO PARTICULAR ORDER",
     footerRange: "ARCHIVE 2018—2026",
     artifacts: {
       pirates: {
         title: "PIRATES",
         meta: "PIXEL ART · 77 FRAMES",
-        caption: "77 frames for a UFO to abduct a crew member.",
+        caption: "A UFO takes one of the crew.",
         alt: "A pirate ship at night as a UFO descends and abducts a crew member."
       },
       "pixel-dojo": {
         title: "PIXEL DOJO",
         meta: "4 LOOPS · FRAME BY FRAME",
-        caption:
-          "Jumps, neighbors, trees, and a Java interface: small systems drawn by hand.",
+        caption: "Jumps, neighbors, trees and Java, drawn by hand.",
         alt: "A sequence of four pixel-art animations created by Diego."
       },
       "pixel-room": {
         title: "NIGHT",
         meta: "PIXEL ART · LOOP",
-        caption: "Coding mode, but in 16 bits.",
+        caption: "Coding mode, in 16 bits.",
         alt: "A night-time pixel-art room with a computer, window, cat, and servers."
       },
       "social-graph": {
         title: "LIVE GRAPH",
         meta: "IG · ANONYMOUS NETWORK",
-        caption:
-          "I turned my own Instagram signals into a map that can be explored.",
+        caption: "My Instagram, turned into a map.",
         alt: "Anonymous visualization of a social graph built from Instagram."
       },
       rininahue: {
         title: "RIÑINAHUE",
         meta: "SOUTH · WINTER",
-        caption: "Autumn, snow, waterfall, and beach. Four seasons in the south.",
+        caption: "Where I am from.",
         alt: "Snowy mountains seen through trees in Riñinahue, southern Chile."
       },
       waterfall: {
         title: "FALLS",
         meta: "RIÑINAHUE · VIDEO",
-        caption:
-          "Water, forest, and a hidden drop a few kilometers from home.",
+        caption: "Hidden a few kilometers from home.",
         alt: "Vertical video of a waterfall in the forest around Riñinahue."
       },
       portrait: {
         title: "PROOF OF LIFE",
         meta: "SELF-PORTRAIT · 2024",
-        caption:
-          "Posted before proving you are not AI became strictly necessary.",
+        caption: "From before you had to prove you are not AI.",
         alt: "Front-facing portrait of Diego looking into the camera."
       },
       selfie: {
         title: "HOOD",
         meta: "ARCHIVE · 2023",
-        caption: "A less formal face to balance all that code.",
+        caption: "A less formal face.",
         alt: "Diego outdoors wearing a hood and looking into the camera."
       },
       "selfie-blue": {
         title: "BLUE LIGHT",
         meta: "ARCHIVE · 2023",
-        caption: "Cold, road, and the blue light that comes before the snow.",
+        caption: "The light that comes before the snow.",
         alt: "Self-portrait of Diego in a cap and hood under blue light."
       },
       terno: {
         title: "THE SUIT",
         meta: "RECORD · ONCE / YEAR",
-        caption: "The suit comes out once a year. Now there is evidence.",
+        caption: "Out once a year. Now there is evidence.",
         alt: "Diego taking a mirror photograph while wearing a suit."
       },
       arduino: {
         title: "ARDUINO",
         meta: "UNO R4 WIFI · HARDWARE",
-        caption: "The error stops being abstract: it will not turn on, read, or behave.",
+        caption: "Here you can see the error: it will not turn on.",
         alt: "Close-up of an Arduino UNO R4 WiFi board held between two hands."
       },
       cv: {
         title: "DOSSIER",
         meta: "CV · PREVIEW",
-        caption:
-          "Experience, education, and technologies. Press again to open access.",
+        caption: "Experience, education and technologies.",
         alt: "Diego Obando's downloadable professional dossier."
       }
     }
@@ -701,43 +687,41 @@ export function PersonalArchive({
           type="button"
           className="personal-archive__cv-shortcut"
           data-active={activeArtifact === "cv" ? "true" : undefined}
-          aria-label={
-            activeArtifact === "cv"
-              ? locale === "es"
-                ? "Abrir acceso al CV"
-                : "Open CV access"
-              : locale === "es"
-                ? "Mostrar vista previa del CV"
-                : "Show CV preview"
-          }
+          aria-label={t.openCv}
           onClick={() => {
-            if (activeArtifact === "cv") {
-              setCvAccessOpen(true);
-              return;
-            }
-
             setActiveArtifact("cv");
-            setCvAccessOpen(false);
+            setCvAccessOpen(true);
           }}
         >
           CV <small>PDF</small> <span aria-hidden="true">↓</span>
         </button>
-        <output className="personal-archive__registration" aria-live="polite">
-          <span>{t.register}</span>
-          <strong>
-            {(activeIndex + 1).toString().padStart(2, "0")} /{" "}
-            {ARTIFACT_ORDER.length.toString().padStart(2, "0")}
-          </strong>
-        </output>
       </header>
 
       <div className="personal-archive__body">
         <aside className="personal-archive__note">
-          <span className="personal-archive__note-mark" aria-hidden="true">
-            D.O
-          </span>
-          <p>{t.intro}</p>
-          <small>{t.instruction}</small>
+          <output aria-live="polite">
+            <span className="personal-archive__count">
+              <strong>{(activeIndex + 1).toString().padStart(2, "0")}</strong>
+              <small>/ {ARTIFACT_ORDER.length}</small>
+            </span>
+            <p key={`${locale}-${activeArtifact}`}>{activeCopy.caption}</p>
+          </output>
+          <div className="personal-archive__steps">
+            <button
+              type="button"
+              aria-label={t.previous}
+              onClick={() => moveThroughArchive(-1)}
+            >
+              <span aria-hidden="true">←</span>
+            </button>
+            <button
+              type="button"
+              aria-label={t.next}
+              onClick={() => moveThroughArchive(1)}
+            >
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
         </aside>
 
         <div
@@ -887,20 +871,6 @@ export function PersonalArchive({
               <b>{t.correspondenceAction} →</b>
             </span>
           </button>
-
-          <div
-            className="personal-archive__caption"
-            data-correspondence={
-              showsGeoGreenCorrespondence ? "true" : undefined
-            }
-            key={`${locale}-${activeArtifact}`}
-            aria-live="polite"
-          >
-            <span>
-              {activeCopy.title} / {activeCopy.meta}
-            </span>
-            <p>{activeCopy.caption}</p>
-          </div>
         </div>
       </div>
 

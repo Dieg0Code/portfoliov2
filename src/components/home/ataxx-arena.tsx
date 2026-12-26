@@ -30,8 +30,10 @@ import {
   addGuestGame,
   addWins,
   handOverGuestGames,
+  newGameId,
   postMatch,
   readGuestGames,
+  sendGuestGames,
   readLastRival,
   rememberRival,
   winsOf,
@@ -380,6 +382,7 @@ export function AtaxxArena({ locale }: { locale: Locale }) {
     savedRef.current = true;
 
     const game: FinishedGame = {
+      id: newGameId(),
       opponentId: rung.id,
       moves: historyToWire(history),
       startingPlayer,
@@ -390,6 +393,7 @@ export function AtaxxArena({ locale }: { locale: Locale }) {
 
     if (!player) {
       setWins(winsOf(addGuestGame(game)));
+      void sendGuestGames();
       return;
     }
 
