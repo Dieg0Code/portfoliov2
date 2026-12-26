@@ -1,15 +1,21 @@
 /**
  * Games played without an account.
  *
- * Nobody signs in to play, so a finished game has to live somewhere until the
- * player decides whether they want a name on the board. It lives in this
- * browser and nowhere else. Signing the board hands the games over one by one,
- * through the same endpoint and the same replay check as any other match.
+ * Nobody signs in to play, but every finished game is stored. A guest's game is
+ * sent with a random id of its own and nothing about who played it: no name, no
+ * browser id. This browser keeps a copy, to show which rivals were beaten and
+ * because knowing the id is what lets the player claim the game later. Signing
+ * the board sends the copies again, and the server puts the name on the rows it
+ * already has instead of adding them twice.
  */
 
 import { LADDER, LADDER_BY_ID, type Rung } from "@/lib/ataxx/ladder";
 
 export type FinishedGame = {
+  /** Absent on games kept before guests' games were stored. */
+  id?: string;
+  /** The server already has it, without a name. */
+  sent?: boolean;
   opponentId: string;
   moves: (number[] | null)[];
   startingPlayer: 1 | -1;
@@ -62,6 +68,32 @@ export function addGuestGame(game: FinishedGame): FinishedGame[] {
   return games;
 }
 
+export function newGameId(): string | undefined {
+  // Missing outside a secure context, where the game simply stays here.
+  return globalThis.crypto?.randomUUID?.();
+}
+
+/**
+ * Store the games the server does not have yet. One that could not be sent
+ * stays unmarked and goes with the next. Games without an id predate this and
+ * are only ever sent by their player signing the board.
+ */
+export async function sendGuestGames(): Promise<void> {
+  for (const game of readGuestGames()) {
+    if (!game.id || game.sent) continue;
+    const response = await postMatch(game).catch(() => null);
+    if (!response || (!response.ok && response.status !== 422)) return;
+    write(
+      GAMES_KEY,
+      JSON.stringify(
+        readGuestGames().map((kept) =>
+          kept.id === game.id ? { ...kept, sent: true } : kept
+        )
+      )
+    );
+  }
+}
+
 export function winsOf(games: readonly FinishedGame[]): Wins {
   const wins: Wins = {};
   for (const game of games) {
@@ -84,6 +116,7 @@ export function postMatch(game: FinishedGame) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
+      id: game.id,
       opponentId: game.opponentId,
       moves: game.moves,
       startingPlayer: game.startingPlayer,

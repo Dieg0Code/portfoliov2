@@ -15,7 +15,10 @@ export type ArenaPlayer = {
 export type MatchOutcome = "win" | "loss" | "draw";
 
 export type ArenaMatchInput = {
-  playerId: string;
+  /** Made by the browser, so sending a game twice stores it once. */
+  id: string | null;
+  /** Null for a game played without an account. */
+  playerId: string | null;
   opponentId: string;
   opponentKind: "heuristic" | "model";
   outcome: MatchOutcome;
@@ -134,12 +137,20 @@ export async function upsertArenaPlayer(input: {
   return inserted[0];
 }
 
+/**
+ * Store a game once. If it is already there without a player, the signed-in
+ * player who knows its id takes it; one that has a player never changes hands.
+ */
 export async function recordArenaMatch(input: ArenaMatchInput): Promise<void> {
   const { key, url } = getSupabaseConfig();
-  const response = await fetch(`${url}/rest/v1/ataxx_matches`, {
+  const response = await fetch(`${url}/rest/v1/ataxx_matches?select=id`, {
     method: "POST",
-    headers: { ...createHeaders(key, true), Prefer: "return=minimal" },
+    headers: {
+      ...createHeaders(key, true),
+      Prefer: "return=representation,resolution=ignore-duplicates"
+    },
     body: JSON.stringify({
+      ...(input.id ? { id: input.id } : {}),
       player_id: input.playerId,
       opponent_id: input.opponentId,
       opponent_kind: input.opponentKind,
@@ -155,6 +166,20 @@ export async function recordArenaMatch(input: ArenaMatchInput): Promise<void> {
     cache: "no-store"
   });
   if (!response.ok) throw await parseSupabaseError(response);
+
+  const stored = (await response.json()) as { id: string }[];
+  if (stored.length > 0 || !input.id || !input.playerId) return;
+
+  const claim = await fetch(
+    `${url}/rest/v1/ataxx_matches?id=eq.${input.id}&player_id=is.null`,
+    {
+      method: "PATCH",
+      headers: { ...createHeaders(key, true), Prefer: "return=minimal" },
+      body: JSON.stringify({ player_id: input.playerId }),
+      cache: "no-store"
+    }
+  );
+  if (!claim.ok) throw await parseSupabaseError(claim);
 }
 
 /** Wins per opponent for one player, which is what marks a rival as beaten. */
@@ -189,6 +214,8 @@ export async function fetchLadderRows(): Promise<
   const { key, url } = getSupabaseConfig();
   const search = new URLSearchParams({
     select: "player_id,opponent_id,outcome,ataxx_players(display_name)",
+    // Games played without an account are stored, never ranked.
+    player_id: "not.is.null",
     limit: "20000"
   });
   const response = await fetch(`${url}/rest/v1/ataxx_matches?${search}`, {

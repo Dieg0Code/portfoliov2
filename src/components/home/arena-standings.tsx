@@ -19,7 +19,8 @@ const COPY = {
     sign: "FIRMAR",
     name: "NOMBRE",
     email: "CORREO",
-    consent: "Guarden mis partidas. Pueden entrenar modelos futuros.",
+    consent: "Guarden mis partidas con mi nombre. Pueden entrenar modelos futuros.",
+    guest: "Sin firmar, tus partidas se guardan sin nombre y pueden entrenar modelos.",
     submitting: "FIRMANDO…",
     notNow: "Ahora no",
     signOut: "Salir",
@@ -32,7 +33,7 @@ const COPY = {
     errors: {
       invalid_name: "El nombre necesita al menos 2 caracteres.",
       invalid_email: "Ese correo no parece válido.",
-      consent_required: "Falta aceptar que se guarden las partidas.",
+      consent_required: "Falta aceptar que se guarden con tu nombre.",
       service_unavailable: "El servicio no responde. Intenta de nuevo.",
       unknown: "Algo falló. Intenta de nuevo."
     }
@@ -42,7 +43,8 @@ const COPY = {
     sign: "SIGN",
     name: "NAME",
     email: "EMAIL",
-    consent: "Store my games. They may train future models.",
+    consent: "Store my games under my name. They may train future models.",
+    guest: "Unsigned, your games are stored without a name and may train models.",
     submitting: "SIGNING…",
     notNow: "Not now",
     signOut: "Sign out",
@@ -55,7 +57,7 @@ const COPY = {
     errors: {
       invalid_name: "The name needs at least 2 characters.",
       invalid_email: "That email does not look valid.",
-      consent_required: "You need to agree to games being stored.",
+      consent_required: "You need to agree to storing them under your name.",
       service_unavailable: "The service is not responding. Try again.",
       unknown: "Something failed. Try again."
     }
@@ -241,9 +243,12 @@ export function ArenaStandings({
           </button>
         </p>
       ) : ready && standings && standings !== "failed" ? (
-        <button type="button" className="arena-button" onClick={() => setSigning(true)}>
-          {t.join}
-        </button>
+        <>
+          <button type="button" className="arena-button" onClick={() => setSigning(true)}>
+            {t.join}
+          </button>
+          <small className="arena-standings__guest">{t.guest}</small>
+        </>
       ) : null}
     </div>
   );

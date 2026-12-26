@@ -18,7 +18,11 @@ export const runtime = "nodejs";
 // A legal game can never exceed the ply cap, so anything longer is malformed.
 const MAX_SUBMITTED_MOVES = MAX_HALF_MOVES;
 
+const UUID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 type RequestBody = {
+  id?: unknown;
   opponentId?: unknown;
   moves?: unknown;
   startingPlayer?: unknown;
@@ -117,16 +121,22 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "invalid_origin" }, { status: 403 });
   }
 
+  // No session is fine: the game is stored without a player.
   const session = readSession(request);
-  if (!session) {
-    return NextResponse.json({ error: "not_signed_in" }, { status: 401 });
-  }
 
   let body: RequestBody;
   try {
     body = (await request.json()) as RequestBody;
   } catch {
     return NextResponse.json({ error: "invalid_body" }, { status: 400 });
+  }
+
+  const gameId =
+    typeof body.id === "string" && UUID_PATTERN.test(body.id)
+      ? body.id.toLowerCase()
+      : null;
+  if (!gameId && (!session || body.id !== undefined)) {
+    return NextResponse.json({ error: "invalid_id" }, { status: 422 });
   }
 
   const opponentId =
@@ -160,7 +170,8 @@ export async function POST(request: Request) {
 
   try {
     await recordArenaMatch({
-      playerId: session.playerId,
+      id: gameId,
+      playerId: session?.playerId ?? null,
       opponentId: rung.id,
       opponentKind: rung.kind,
       outcome: replayed.outcome,
@@ -173,7 +184,7 @@ export async function POST(request: Request) {
       durationMs
     });
 
-    const wins = await fetchPlayerWins(session.playerId);
+    const wins = session ? await fetchPlayerWins(session.playerId) : {};
     return NextResponse.json(
       {
         outcome: replayed.outcome,

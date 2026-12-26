@@ -20,6 +20,7 @@ import { GeoGreenPhotoCard } from "@/components/home/geogreen-photo-card";
 import { GeoGreenTelemetryDiagram } from "@/components/home/geogreen-telemetry-diagram";
 import { NemMemoryCard } from "@/components/home/nem-memory-card";
 import { NemMemoryDiagram } from "@/components/home/nem-memory-diagram";
+import { ProjectEvidence } from "@/components/home/project-evidence";
 import { SaltoMasthead } from "@/components/home/salto-masthead";
 import { PersonalArchive } from "@/components/home/personal-archive";
 
@@ -94,39 +95,23 @@ const COPY = {
       open: "ABIERTO",
       rest: "CERRADO"
     },
-    facts: [
-      ["ROL", "AUTOR / MANTENEDOR"],
-      ["ESTADO", "PUBLICADO / EN USO"],
-      ["MÉTODO", "GO · RECUPERACIÓN HÍBRIDA"],
-      ["DISTRIBUCIÓN", "HOMEBREW · SCOOP"]
-    ],
-    evidence: "EVIDENCIA",
-    openRepository: "ABRIR REPOSITORIO ↗",
     openDrawer: "Abrir el cajón del proyecto",
     closeDrawer: "Cerrar el cajón del proyecto",
     pull: "ABRIR",
     push: "CERRAR",
-    category: "INFRAESTRUCTURA DE MEMORIA",
-    description:
-      "Contexto versionado para agentes que necesitan conservar decisiones, correcciones y estado de trabajo compartido.",
+    category: "MEMORIA / AGENTES",
+    description: "Memoria para agentes de IA: recuerdan qué se decidió y por qué.",
     release: "ESTADO",
     public: "PÚBLICO",
-    stack: "GO / CLI / BÚSQUEDA",
+    stack: "GO / CLI",
     diagramTitle: "Memoria compartida y versionada",
     diagramDescription:
       "Tres agentes escriben contexto en NEM y producen un historial de versiones verificable.",
     diagramAgents: "AGENTES",
     diagramVersions: "VERSIONES",
-    geoFacts: [
-      ["ALCANCE", "60 ESTUDIANTES · 3 DISCIPLINAS"],
-      ["PROGRAMA", "4 TALLERES · 4 MENTORÍAS"],
-      ["HARDWARE", "UNO R4 WIFI · ULTRASONIDO"],
-      ["INTERFAZ", "PWA · MAPA DE OSORNO"]
-    ],
-    geoCategory: "SISTEMA CÍVICO / IOT",
-    geoDescription:
-      "Programa STEM realizado con un liceo de Osorno. Su caso guía fue un sistema propio que mide el llenado de contenedores de reciclaje y lo muestra en un mapa de la ciudad.",
-    geoPublic: "FINALIZADO / 2026",
+    geoCategory: "IOT / STEM",
+    geoDescription: "Un sensor mide cuán lleno está el reciclaje y lo muestra en un mapa. Con 60 estudiantes.",
+    geoPublic: "FINALIZADO 2026",
     geoPhotoAlt:
       "Diego presenta GeoGreen Escolar 2026 junto a la pantalla, en la ceremonia de cierre en AIEP Osorno.",
     geoPhotoCaption: "CEREMONIA DE CIERRE · 09.12.2026",
@@ -139,17 +124,10 @@ const COPY = {
     geoDiagramView: "VISUALIZAR",
     geoDiagramLevel: "NIVEL",
     geoDiagramAlert: "ALERTA",
-    ataxxFacts: [
-      ["MODELO", "NÉMESIS · V15.3 · ITER 192"],
-      ["APRENDIZAJE", "SELF-PLAY · LIGA DE GENERACIONES"],
-      ["EVALUACIÓN", "38–0–2 VS CAMPEÓN ANTERIOR"],
-      ["ARENA", "22 RIVALES EN ÍNDICE / 03"]
-    ],
-    ataxxCategory: "IA DE JUEGO / SELF-PLAY",
-    ataxxDescription:
-      "Motor de IA para Ataxx entrenado mediante self-play y llevado a clases y talleres. NÉMESIS combina un Transformer espacial, MCTS y una liga de generaciones para aprender estrategia en un tablero 7×7.",
-    ataxxPublic: "NÉMESIS / V15.3 · 192",
-    ataxxStack: "PYTORCH / MCTS / SELF-PLAY",
+    ataxxCategory: "IA / SELF-PLAY",
+    ataxxDescription: "Una IA que aprendió a jugar Ataxx enfrentándose a sí misma.",
+    ataxxPublic: "NÉMESIS V15.3",
+    ataxxStack: "PYTORCH / MCTS",
     ataxxDiagramTitle: "Ataxx Zero: juego, búsqueda y aprendizaje",
     ataxxDiagramDescription:
       "Un tablero de Ataxx alimenta una búsqueda MCTS y una liga de generaciones que culmina en NÉMESIS.",
@@ -174,16 +152,9 @@ const COPY = {
     ataxxNewGameLabel: "Reiniciar tablero",
     ataxxBackLabel: "Volver a la tarjeta",
     aulaTitle: "AULA SUBTITULADA",
-    aulaFacts: [
-      ["CAPTURA", "ANDROID · SPEECH / PCM"],
-      ["TRANSPORTE", "GO · WEBSOCKET / RAILWAY"],
-      ["ESCRITORIO", "TAURI · OVERLAY FLOTANTE"],
-      ["SALIDA", "MARKDOWN · PDF · DOCX"]
-    ],
-    aulaCategory: "ACCESIBILIDAD / TIEMPO REAL",
-    aulaDescription:
-      "Sistema de subtitulado en tiempo real que convierte el celular del docente en micrófono y coloca la transcripción sobre cualquier aplicación del aula.",
-    aulaPublic: "PROTOTIPO / V0.2",
+    aulaCategory: "ACCESIBILIDAD",
+    aulaDescription: "El docente habla a su celular y la clase lo lee en pantalla, al instante.",
+    aulaPublic: "PROTOTIPO V0.2",
     aulaStack: "ANDROID / TAURI / GO",
     aulaDiagramTitle: "Aula Subtitulada: de la voz al overlay",
     aulaDiagramDescription:
@@ -233,39 +204,23 @@ const COPY = {
       open: "OPEN",
       rest: "CLOSED"
     },
-    facts: [
-      ["ROLE", "AUTHOR / MAINTAINER"],
-      ["STATUS", "RELEASED / IN USE"],
-      ["METHOD", "GO · HYBRID RETRIEVAL"],
-      ["DISTRIBUTION", "HOMEBREW · SCOOP"]
-    ],
-    evidence: "EVIDENCE",
-    openRepository: "OPEN REPOSITORY ↗",
     openDrawer: "Open the project drawer",
     closeDrawer: "Close the project drawer",
     pull: "OPEN",
     push: "CLOSE",
-    category: "MEMORY INFRASTRUCTURE",
-    description:
-      "Versioned context for agents that need to preserve decisions, corrections and shared working state.",
+    category: "MEMORY / AGENTS",
+    description: "Memory for AI agents: they remember what was decided, and why.",
     release: "STATUS",
     public: "PUBLIC",
-    stack: "GO / CLI / SEARCH",
+    stack: "GO / CLI",
     diagramTitle: "Shared versioned memory",
     diagramDescription:
       "Three agents write context into NEM and produce a verifiable version history.",
     diagramAgents: "AGENTS",
     diagramVersions: "VERSIONS",
-    geoFacts: [
-      ["REACH", "60 STUDENTS · 3 DISCIPLINES"],
-      ["PROGRAM", "4 WORKSHOPS · 4 MENTORING SESSIONS"],
-      ["HARDWARE", "UNO R4 WIFI · ULTRASONIC"],
-      ["INTERFACE", "PWA · OSORNO MAP"]
-    ],
-    geoCategory: "CIVIC SYSTEM / IOT",
-    geoDescription:
-      "A STEM program run with a high school in Osorno. Its guiding case was a purpose-built system that measures how full recycling bins are and shows it on a city map.",
-    geoPublic: "COMPLETED / 2026",
+    geoCategory: "IOT / STEM",
+    geoDescription: "A sensor measures how full recycling bins are and shows it on a map. With 60 students.",
+    geoPublic: "COMPLETED 2026",
     geoPhotoAlt:
       "Diego presents GeoGreen Escolar 2026 beside the screen at the closing ceremony at AIEP Osorno.",
     geoPhotoCaption: "CLOSING CEREMONY · 2026.12.09",
@@ -278,17 +233,10 @@ const COPY = {
     geoDiagramView: "VISUALIZE",
     geoDiagramLevel: "LEVEL",
     geoDiagramAlert: "ALERT",
-    ataxxFacts: [
-      ["MODEL", "NEMESIS · V15.3 · ITER 192"],
-      ["LEARNING", "SELF-PLAY · GENERATIONAL LEAGUE"],
-      ["EVALUATION", "38–0–2 VS PREVIOUS CHAMPION"],
-      ["ARENA", "22 RIVALS IN INDEX / 03"]
-    ],
-    ataxxCategory: "GAME AI / SELF-PLAY",
-    ataxxDescription:
-      "An Ataxx engine trained through self-play and brought into classes and workshops. NEMESIS combines a spatial Transformer, MCTS, and a generational league to learn strategy on a 7×7 board.",
-    ataxxPublic: "NEMESIS / V15.3 · 192",
-    ataxxStack: "PYTORCH / MCTS / SELF-PLAY",
+    ataxxCategory: "AI / SELF-PLAY",
+    ataxxDescription: "An AI that learned Ataxx by playing against itself.",
+    ataxxPublic: "NEMESIS V15.3",
+    ataxxStack: "PYTORCH / MCTS",
     ataxxDiagramTitle: "Ataxx Zero: play, search, and learning",
     ataxxDiagramDescription:
       "An Ataxx board feeds MCTS search and a generational league culminating in NEMESIS.",
@@ -313,16 +261,9 @@ const COPY = {
     ataxxNewGameLabel: "Restart board",
     ataxxBackLabel: "Return to card",
     aulaTitle: "SUBTITLED CLASSROOM",
-    aulaFacts: [
-      ["CAPTURE", "ANDROID · SPEECH / PCM"],
-      ["TRANSPORT", "GO · WEBSOCKET / RAILWAY"],
-      ["DESKTOP", "TAURI · FLOATING OVERLAY"],
-      ["OUTPUT", "MARKDOWN · PDF · DOCX"]
-    ],
-    aulaCategory: "ACCESSIBILITY / REAL TIME",
-    aulaDescription:
-      "A real-time captioning system that turns the teacher's phone into a microphone and places the transcript over any classroom application.",
-    aulaPublic: "PROTOTYPE / V0.2",
+    aulaCategory: "ACCESSIBILITY",
+    aulaDescription: "The teacher speaks into a phone and the class reads it on screen, live.",
+    aulaPublic: "PROTOTYPE V0.2",
     aulaStack: "ANDROID / TAURI / GO",
     aulaDiagramTitle: "Subtitled Classroom: from voice to overlay",
     aulaDiagramDescription:
@@ -346,7 +287,6 @@ type DrawerStyle = CSSProperties & {
   "--drawer-progress": number;
   "--drawer-shift": string;
   "--drawer-reveal": string;
-  "--drawer-rotation": string;
   "--drawer-shadow-shift": string;
 };
 
@@ -404,7 +344,6 @@ export function MechanicalDrawerPrototype() {
           description: t.geoDescription,
           status: t.geoPublic,
           stack: t.geoStack,
-          facts: t.geoFacts,
           href: "https://github.com/Dieg0Code/proyecto-01-aiep-geogreen"
         }
       : activeProject === "nem"
@@ -415,7 +354,6 @@ export function MechanicalDrawerPrototype() {
           description: t.description,
           status: t.public,
           stack: t.stack,
-          facts: t.facts,
           href: "https://github.com/Dieg0Code/nem"
         }
         : activeProject === "ataxx"
@@ -426,7 +364,6 @@ export function MechanicalDrawerPrototype() {
             description: t.ataxxDescription,
             status: t.ataxxPublic,
             stack: t.ataxxStack,
-            facts: t.ataxxFacts,
             href: "https://github.com/Dieg0Code/ataxx-zero-ai"
           }
           : {
@@ -436,7 +373,6 @@ export function MechanicalDrawerPrototype() {
               description: t.aulaDescription,
               status: t.aulaPublic,
               stack: t.aulaStack,
-              facts: t.aulaFacts,
               href: "https://github.com/Dieg0Code/aiep-subtitulos"
             };
 
@@ -679,7 +615,6 @@ export function MechanicalDrawerPrototype() {
     "--drawer-progress": progress,
     "--drawer-shift": `${progress * MAX_SHIFT_PERCENT}%`,
     "--drawer-reveal": `${(1 - progress) * -18}px`,
-    "--drawer-rotation": `${progress * 180}deg`,
     "--drawer-shadow-shift": `${progress * -14}px`
   };
   const projectRegisterStyle: ProjectRegisterStyle = {
@@ -842,32 +777,12 @@ export function MechanicalDrawerPrototype() {
                   className="project-drawer__cavity"
                   aria-hidden={!isOpen}
                 >
-                  <div className="cavity-register" aria-hidden="true">
-                    <span />
-                    <span />
-                    <span />
-                    <span />
-                  </div>
-
-                  <dl className="cavity-facts">
-                    {project.facts.map(([term, definition]) => (
-                      <div key={term}>
-                        <dt>{term}</dt>
-                        <dd>{definition}</dd>
-                      </div>
-                    ))}
-                  </dl>
-
-                  <a
-                    className="cavity-evidence-link"
+                  <ProjectEvidence
+                    locale={locale}
+                    project={activeProject}
                     href={project.href}
-                    target="_blank"
-                    rel="noreferrer"
                     tabIndex={activeSection === "projects" && isOpen ? 0 : -1}
-                  >
-                    <span>{t.evidence}</span>
-                    {t.openRepository}
-                  </a>
+                  />
                 </div>
 
                 <div className="project-drawer__face" key={activeProject}>
