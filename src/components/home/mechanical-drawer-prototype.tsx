@@ -810,7 +810,7 @@ export function MechanicalDrawerPrototype() {
                     </span>
                     <span className="drawer-latch__arrow" aria-hidden="true">
                       <i />
-                      <b>→</b>
+                      <b />
                     </span>
                   </button>
 

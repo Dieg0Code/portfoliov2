@@ -767,10 +767,16 @@ body:has(.drawer-lab) {
   background: currentColor;
 }
 
+/* Drawn, not typed: phones take the arrow character from another font, which
+   sits lower and leaves a gap after the line. */
 .drawer-latch__arrow b {
-  font-family: var(--plate-mono);
-  font-size: 1rem;
-  font-weight: 400;
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border: solid currentColor;
+  border-width: 1px 1px 0 0;
+  margin: 4px 2px 4px -8px;
+  transform: rotate(45deg);
 }
 
 .drawer-schematic,
